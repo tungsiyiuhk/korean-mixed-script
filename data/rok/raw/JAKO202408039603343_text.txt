@@ -1,0 +1,591 @@
+한국공간구조학회지 _ 49
+교체 가능한 강재 브레이스 시스템으로 보강한 철근
+콘크리트 보-기둥 구조물의 내진성능에 관한 실험적 연구
+An Experimental Study on Seismic Performance of Reinforced Concrete
+Beam-Column Retrofitted with Replaceable Steel Brace System
+정 승 환*
+Jung Seung Hwan
+김 윤 성**
+Kim Yoon Sung
+이 영 학***
+Lee Young Hak
+Abstract
+The purpose of this study is to experimentally analyze the seismic performance of a vertical irregular beam-column
+specimen reinforced with RBS (Replaceable Steel Brace System), a steel brace system. To evaluate the seismic performance
+of RBS, three specimens were manufactured and subjected to cycle loading tests. The stiffness ratio of beam-upper column
+of the non-retrofitted specimen was 1.2, and those of the two retrofitted specimens were 1.2 and 0.84. The stiffness ratio of
+the beam-lower column of all specimens was 0.36. And the stiffness ratio were used for variable. As a result of the
+experiment, the specimen retrofitted with RBS showed improved maximum load, effective stiffness and energy dissipation
+capacity compared to the non-retrofitted specimen with the same beam-upper column stiffness ratio. The specimen with 0.84
+beam-upper column stiffness ratio showed improved performance compared to the specimen with 1.2 stiffness ratio.
+Keywords : Seismic retrofit, Reinforced concrete beam-column, Steel brace, Vertical irregular
+ISSN 1598-4095 (Print)
+ISSN 2287-7401 (Online)
+http://dx.doi.org/10.9712/KASS.2024.24.4.49
+Journal of Korean Association for Spatial Structures
+Vol. 24, No. 4 (통권 98호), pp.49~58, December, 2024
+1. 서론1)
+2015년 네팔, 2016년 에콰도르, 2017년 멕시코,
+2018년 인도네시아, 2019년 알바니아, 2020년 터키-
+그리스, 2021년 아이티, 2022년 아프가니스탄, 2023
+년 터키-시리아, 2024년 대만 등 지진으로 인한 다수
+의 피해가 발생하고 있다. 특히 지진으로 인한 재산
+및 인명 피해는 주로 내구연한이 오래되어 구조성능
+이 부족하거나 내진설계 적용 이전에 건설되어 내진
+상세가 적용되지 않은 건축물에서 발생하기 때문에
+이러한 건축물의 구조성능을 향상시키고자 하는 기술
+에 관한 연구가 지속적으로 수행중이다.
+Lim et al.(2022)은 비틀림 하중에 효과적으로 저항
+*** 경희대학교 건축공학과, 박사과정
+Department of Architectural Engineering, Kyung
+Hee University
+*** 경희대학교 건축공학과, 석사과정
+Department of Architectural Engineering, Kyung
+Hee University
+*** 교신저자, 경희대학교 건축공학과 교수, 공학박사
+Department of Architectural Engineering, Kyung
+Hee University
+할 수 있는 개선된 steel jacketing 공법을 철근 콘크
+리트 기둥에 적용하여 내진성능을 평가하였다1).
+Hwang et al.(2023)은 국내 신축 고층 건축물과 기존
+건축물에 적용하기 위한 강판 콘크리트 구조 시스템
+에 대해 실험과 유한요소해석으로 연구하였다2. So et
+al.(2015)은 마찰댐퍼와 강재댐퍼를 결합한 하이브리
+드형 댐퍼를 RC조에 적용하여 내진성능을 확인하고,
+댐퍼의 손상수준에 따른 교체 가능성을 확인했다3).
+Kim et al.(2022)은 EPFT 강관기둥 보강공법에 대한
+초기 연구모델을 제안하고 콘크리트 기둥에 대한 내
+진성능실험을 수행하여 내진성능을 분석하였다4).
+Kim et al.(2024)은 선행연구에서 수직 비정형으로 인
+한 비틀림에 효과적으로 저항할 수 있는 헌치공법을
+제안하여 내진 성능을 평가하였다5).
+지진은 한 방향이 아닌 여러 방향성을 가진 하중으
+로 이는 구조물에 휨 및 전단 뿐 아니라 비틀림을 발
+생시킨다. 특히 수직 비정형을 가진 구조물의 경우 상
+부와 하부의 강성비 차이로 인해 비틀림이 발생하여
+지진에 더욱 취약하다.
+본 연구에서는 선행연구에서 그 성능이 검증된
+정승환․김윤성․이영학
+50 _ 제24권 제4호 통권 98호, 2024. 12
+RHS 보강공법에서 헌치 대신 브레이스를 사용하는
+‘교체 가능한 강재 브레이스 시스템(Replaceable
+Steel Brace System, 이하 RBS)’을 제안하여 손상 시
+교체가 용이하고, 건축물의 비틀림을 보강할 수 있도
+록 설계하였다. RBS는 <Fig. 1>과 같이 브레이스와
+구조물을 고정시켜주는 세 세트의 스틸 플레이트와
+두 개의 브레이스로 구성된다.
+<Fig. 1> Replaceable steel brace system
+RBS 보강 공법의 길이는 하부기둥을 중심으로 측
+정한 보의 길이를 기준으로 했고, 상부기둥 쪽 보강
+길이는 상부기둥과 하부기둥의 단면 규격 차이로 인
+한 비틀림 발생 저항 차 하부기둥과 보강길이를 같게
+하였다. 본 연구에서는 비틀림 거동을 고려할 수 있도
+록 상부 및 하부 기둥의 강성비를 다르게 한 철근콘
+크리트 시험체에 RBS 보강공법을 적용하고, 반복횡가
+력 실험을 통해 제안한 공법의 구조보강 성능을 평가
+하는 것을 목표로 하였다.
+2. 실험 개요
+본 연구에서는 RBS(Replaceable Steel Brace
+System) 시스템으로 보강한 철근콘크리트 보-기둥에
+대한 동적거동 평가를 목표로 무보강 시험체 한 개와
+RBS 시스템으로 보강된 시험체 두 개를 제작하고 세
+시험체에 대한 반복 횡가력 시험을 실시하였다. 이때
+보강 시험체 두 개는 상부기둥의 보-기둥 강성비를
+다르게 하였는데, 그 현황은 <Table 2>과 같다.
+시험체와 RBS 시스템의 상세는 <Fig. 2>와 같다.
+모든 시험체는 하부기둥의 보-기둥 강성비는 0.36이
+고, 상부기둥의 보-기둥 강성비는 무보강 시험체는
+1.2, 보강 시험체는 1.2와 0.84이다. 모든 시험체는 하
+부기둥이 단면 600mm×500mm, 높이 1,700mm이다.
+상부기둥은 높이 1,700mm로 동일하고, 보-기둥 강성
+비가 1.2인 시험체는 단면 400mm×500mm, 강성비가
+0.84인 시험체는 단면 450mm×500mm이다. 보는 동
+일하게 500mm×400mm×2,200mm이다. 하부기둥의
+배근은 주근으로 22mm 이형철근 10개, 띠철근으로
+지름 10mm 이형철근을 250mm 간격으로 배근하였
+다. 상부기둥의 배근은 주근으로 지름 22mm 이형철
+근 8개, 띠철근으로 지름 10mm 이형철근을 200mm
+간격으로 배근하였다.
+RBS 시스템의 브레이스는 두께가 12mm, 너비가
+45mm이고 양 끝이 원형인 직선형 Bar 형태로 제작
+하였다. 보의 기둥에서 브레이스를 고정하는 스틸플레
+이트는 두께 16mm, 폭 250mm이다. 스틸플레이트와
+브레이스는 서로 볼트로 고정된다. RBS 시스템의 보
+강 길이는 보 길이의 0.1배와 0.2배 사이인 315mm를
+보강하도록 설계하였고, 이 때 보의 길이는 하부기둥
+을 기준으로 하였다.
+시험체 제작에 사용된 콘크리트는 압축강도 21MPa
+이고, 철근은 모두 400MPa를 사용하였다. RBS 시스
+템의 강재는 항복강도 275MPa이다. 시험체 제작에
+사용된 콘크리트 재료실험은 KS 국가표준인증 콘크
+리트 압축 강도 시험방법에 의해 진행하였다.
+<Table 1> Material Property
+Compressive
+strength
+Yield
+strength
+Modulus of
+elasticity
+Concrete 21MPa RBS 275MPa 200MPa
+Diameter Yield
+strength
+Modulus of
+elasticity
+Rebar 22mm 400MPa 200MPa
+Stirrup 10mm 400MPa 200MPa
+교체 가능한 강재 브레이스 시스템으로 보강한 철근 콘크리트 보-기둥 구조물의 내진성능에 관한 실험적 연구
+한국공간구조학회지 _ 51
+(a) Retrofitted specimen with RBS
+system(mm)
+(b) Detail of RBS
+<Fig. 2> Detail of specimens
+본 연구에서는 <Fig. 3>과 같이 시험체를 세팅하여
+반복가력실험을 수행하였다. 기둥의 구조성능 평가에 사
+용되는 축력은 0.1~0.15 정도로 사용된다. 그 중 0.14에
+해당하는 661kN, 588kN을 상시하중으로 가력하였다.
+층간변위비는 하부기둥의 중심에서부터 보의 가력지점
+까지의 거리와 가력길이의 비율로 하였으며, 0.2%,
+0.25%, 0.35%의 순으로 지정하였다. 시험체의 하중이
+최대하중에 도달한 이후 최대하중의 80% 이하로 감소
+할 때 실험을 종료하는 것으로 계획하였다. 실험 진행
+과정에서 시험체의 수직 비정형으로 인해 비틀림이 발
+생하였다.
+<Table 2> Specimens name
+Variable Beam-Upper column
+stiffness ratio
+Replaceable steel
+brace system
+C-1.2 1.2 X
+BS-1.2 1.2 O
+BS-0.8 0.8 O
+(a) View of the actual test setup
+(b) Loading protocol
+<Fig. 3> Experimental setup
+3. 실험 결과 및 분석
+3.1 균열 및 파괴양상
+<Fig. 4>에 각 시험체의 실험 종료 시 확인한 균열
+양상을 나타내었다. 이는 엑츄에이터를 좌측에 두고
+정면에서 바라본 면에서 관찰된 균열양상이다. 무보강
+시험체와 보강 시험체 모두 층간변위비 0.2%에서부터
+보에 첫 휨균열이 발생하기 시작하였다. 전단균열은
+RBS 보강공법의 적용 여부에 따라 발생 시점이 다르
+게 나타났다.
+상부기둥의 보-기둥 강성비가 1.2인 무보강 시험체
+C-1.2는 층간변위비 0.2%에서 첫 휨균열이 발생하였
+고, 층간변위비 0.35%에서 보의 하부와 보-기둥 접합
+부에 휨균열이 발생하였다. 층간변위비 0.75%에서 보
+-기둥 접합부에 첫 전단균열이 발생하였으며, 실험이
+진행됨에 따라 전달균열이 심화되고 접합부에 균열이
+집중되었다. 층간변위비 2.2%에 접합부 콘크리트 박
+리현상이 발생하였고, 층간변위비 4.5%에 상부 기둥
+과 보의 측면 부분에 콘크리트 파괴가 발생하며 하중
+이 최대하중의 80%로 감소하여 실험을 종료하였다.
+상부기둥의 보-기둥 강성비가 1.2이고 보강공법을 적
+정승환․김윤성․이영학
+52 _ 제24권 제4호 통권 98호, 2024. 12
+(a) C-1.2
+용한 시험체 BS-1.2는 층간변위비 0.2%에서 보에 첫
+휨균열이 발생하였고, 층간변위비 0.25%에서 보의 하
+부에 첫 휨균열, 층간변위비 0.5%에 보-기둥 접합부
+에 첫 휨균열이 발생하였다. 이후 층간변위비가 커지
+면서 휨균열도 증가하였으며, 층간변위비 2.2%에 보
+의 하단부에 첫 전단균열이 발생하였다. 이후 층간변
+위비 4.5%에 상부기둥-보 측면부분이 크게 파괴되며
+최대하중의 80%에 도달하여 실험을 종료하였다. 상부
+기둥 보-기둥 강성비가 0.84이고 보강공법을 적용한
+시험체 BS-0.8은 BS-1.2와 마찬가지로 층간변위비
+0.2%에 보 좌측에서 첫 휨균열이 발생하였고, 층간변
+위비 0.5%에 보-기둥 접합부에 첫 휨균열이 발생하
+였다. 층간변위비 3.5%에 상부기둥에서 하부기둥으로
+이어지는 균열의 크기가 커졌고, 이후 층간변위비
+4.5%에 보 좌측면 하단부 전달균열이 파괴되며 최대
+하중의 80%에 도달하여 실험을 종료하였다.
+BS-1.2와 BS-0.8은 모두 동일하게 층간변위비
+1.0%에 상부기둥-보를 보강하는 브레이스에 좌굴이
+발생하였고, 층간변위비 1.4%에 하부기둥-보를 보강
+하는 브레이스에 좌굴이 발생하였다. BS-1.2의 경우
+에는 층간변위비 2.75%에 브레이스가 모두 파단되었
+고, BS-0.8의 경우에는 층간변위비 2.75%에 하부기둥
+-보 사이의 브레이스가, 3.5%에 상부기둥-보 사이의
+브레이스가 파단되었다. 실험 종료시점까지 브레이스
+와 스틸플레이트를 연결하는 고장력 볼트가 뽑히거나
+전단이 발생하지는 않았고, 브레이스가 파단되는 시점
+까지 RBS 보강공법이 시험체를 보강한 것으로 판단
+하였다. 좌굴 및 파단 된 브레이스의 모습은 <Fig. 5>
+에 나타내었다.
+휨균열의 경우 무보강 시험체와 보강 시험체 모두
+동일하게 층간변위비 0.2%에 최초 휨균열이 발생하였
+다. 전단균열의 경우 보강 시험체는 각각 층간변위비
+1.0%와 2.2%에 발생하여, 0.75%에 전단균열이 발생
+한 무보강 시험체와 비교하여 균열 발생이 지연됨을
+확인하였다. 아래 균열도 중 BS-1.2와 BS-0.8의 보강
+철물 접합 부위는 균열을 확인할 수 없어 균열을 미
+표기하였으며, C-1.2에 비하여 BS-1.2와 BS-0.8은 균
+열의 크기와 규모가 줄어들었음을 알 수 있다. 무보강
+시험체는 층간변위비 2.2%에서, 보강 시험체는 모두
+층간변위비 4.5%에서 콘크리트 조각이 깨어져 박리되
+어 보강공법을 통해 콘크리트의 파괴‧박리 시점이 지
+연됨을 확인하였다.
+교체 가능한 강재 브레이스 시스템으로 보강한 철근 콘크리트 보-기둥 구조물의 내진성능에 관한 실험적 연구
+한국공간구조학회지 _ 53
+(b) BS-1.2
+(c) BS-0.8
+<Fig. 4> Cracking pattern
+<Fig. 5> Brace cracking pattern
+3.2 하중-변위 관계
+액츄에이터가 미는 방향을 정(+)방향으로, 반대 방
+향을 부(-)방향으로 하여 각 시험체별 하중과 변위의
+관계를 <Fig. 6>와 <Fig. 7>, <Table 3>에 나타내었다.
+보강 시험체 BS-1.2와 BS-0.8의 최대하중은 정방
+향 기준 각각 162.38kN, 183.81kN으로 무보강 시험
+체인 C-1.2의 최대하중인 149.34kN에 비하여 약 9%
+와 23% 더 높게 측정되었다. 시험체 C-1.2는 층간변
+위비 1.4%에서 최대하중에 도달하였고, BS-1.2와
+BS-0.8은 동일하게 층간변위비 2.75%에서 최대하중
+에 도달하였다. RBS 시스템이 구조물의 강도를 증진
+시키는 데 기여한 것으로 판단된다. 시험체 BS-0.8의
+최대하중은 BS-1.2의 최대하중과 비교하여 약 1.13배
+더 높게 측정되었다.
+무보강 시험체 C-1.2의 정방향 최대하중은
+149.34kN이고 부방향 최대하중은 103.84kN으로 정
+방향 최대하중이 부방향과 비교하여 약 43% 더 높게
+측정되었다. 보강 시험체 BS-1.2의 정방향 최대하중
+은 162.38kN이고 부방향 최대하중은 118.4kN으로 정
+방향이 부방향에 비하여 약 37% 더 높게 측정되었다.
+BS-0.8의 정방향 최대하중은 183.81kN이고 부방향
+최대하중은 138.96kN으로 정방향이 부방향에 비하여
+약 32% 더 높게 측정되었다. RBS 보강공법을 사용한
+시험체는 정방향 최대하중과 부방향 최대하중의 차이
+가 일부 감소하였으며, 보강공법이 시험체의 비틀림에
+저항하는 데에 도움이 되었다고 판단된다. 모든 시험
+체는 실험을 진행하는 도중 층간변위비 4.5%에서 하
+중이 최대하중의 80% 이하로 감소하여 실험을 종료
+하였다.
+<Table 3> Load of specimens
+drift
+ratio
+C-1.2
+(kN)
+BS-1.2
+(kN)
+BS-0.8
+(kN)
+(%) + - + - + -
+0.2 50.5 33.4 50.7 43.2 71.2 41.4
+0.25 63.4 38.8 65.6 48.8 81.2 48.3
+0.35 74.5 51.1 80.5 63.3 95.8 64.9
+0.5 94.1 67.2 94.7 75.9 114.9 88.7
+0.75 120.7 89.9 116.6 104.9 145.1 119.3
+1 140.8 103.7 139.9 111.5 169.5 136.6
+정승환․김윤성․이영학
+54 _ 제24권 제4호 통권 98호, 2024. 12
+1.4 149.3 103.8 149.2 117.6 179.2 137.4
+1.75 145.0 101.9 159.2 113.5 177.7 139.0
+2.2 145.0 98.3 141.1 114.0 179.1 137.8
+2.75 145.4 99.5 162.4 118.4 183.8 137.2
+3.5 142.6 99.7 161.0 109.5 171.7 125.8
+4.5 142.7 78.0 152.0 84.1 166.3 123.7
+(a) C-1.2
+(b) BS-1.2
+(c) BS-0.8
+<Fig. 6> Load-displacement diagram
+<Fig. 7> backbone curve
+3.3 유효강성
+유효강성은, Tsonos(1999)에서 제시한, 각 cycle의
+최대하중을 변위로 나눈 기울기를 구하는 방법으로
+산정하였고, <Fig. 8>와 <Table 4>에 나타내었다7).
+C-1.2의 초기 유효강성은 정방향 11.22kN/mm,
+부방향 7.42kN/mm에서 시작하였고, 보-기둥 접합
+부 휨균열 발생 시점인 층간변위비 0.35%에서 정방
+향은 초기 유효강성의 약 0.84배, 부방향은 0.87배에
+도달하였다. 첫 전단균열 발생 시점인 층간변위비
+0.75%에서 정방향은 초기 유효강성의 약 0.64배, 부
+방향은 약 0.72배에 도달하였고, 이후 실험을 진행함
+에 따라 지속적으로 유효강성이 감소하며 층간변위
+비 4.5%에서 정방향은 초기 유효강성의 약 0.12배,
+부방향은 0.1배에 도달하며 실험을 종료하였다.
+BS-1.2의 초기 유효강성은 정방향은 12.58kN/mm,
+부방향은 9.6kN/mm에서 시작하였고, 보-기둥 접합
+부의 첫 휨균열 발생시점인 층간변위비 0.5%에서 정
+방향은 초기 유효강성의 약 0.78배, 부방향은 약
+0.75배에 도달하였다. 첫 전단균열 발생 시점인 층간
+변위비 2.2%에서 정방향은 초기 유효강성의 약 0.29
+배, 부방향은 약 0.25배에 도달하였고, 이후 실험을
+진행함에 따라 지속적으로 유효강성이 감소하며 층
+간변위비 4.5%에서 정방향은 초기 유효강성의 약
+0.14배, 부방향은 약 0.09배에 도달하며 실험을 종료
+하였다. BS-0.8의 초기 유효강성은 정방향은
+15.82kN/mm, 부방향은 9.19kN/mm에서 시작하였
+고, 보-기둥 접합부의 휨균열 발생 시점인 층간변위
+비 0.5%에서 정방향은 초기 유효강성의 약 0.65배,
+부방향은 0.86배에 도달하였다. 첫 전단균열 발생 시
+교체 가능한 강재 브레이스 시스템으로 보강한 철근 콘크리트 보-기둥 구조물의 내진성능에 관한 실험적 연구
+한국공간구조학회지 _ 55
+점인 층간변위비 1.0%에서 정방향은 초기 유효강성
+의 약 0.48배, 부방향은 약 0.66배에 도달하였고, 이
+후 실험을 진행함에 따라 지속적으로 유효강성이 감
+소하며 층간변위비 4.5%에서 정방향은 초기 유효강
+성의 약 0.1배, 부방향은 약 0.13배에 도달하며 실험
+을 종료하였다.
+실험종료 시점인 층간변위비 4.5%에서 BS-1.2의
+유효강성은 정방향 1.53kN/mm, 부방향 0.88kN/mm
+이었다. C-1.2의 실험종료시점 유효강성이 정방향
+1.41kN/mm, 부방향 0.77kN/mm인 것에 비교하였을
+때, 각각 약 1.08배와 약 1.14배 높게 측정된 것으로,
+RBS 보강 공법이 철근콘크리트 보-기둥 구조물의 강
+성과 비틀림을 보강했음이 확인되었다.
+초기 유효강성은 BS-1.2는 정방향 12.58kN/mm,
+부방향 9.6kN/mm, 정방향 11.22kN/mm, 부방향
+7.42kN/mm인 C-1.2에 비하여 높게 측정되었다. 보
+강 시험체들의 초기 유효강성은 정방향이 BS-0.8이
+BS-1.2의 약 1.26배, 부방향이 BS-0.8이 BS-1.2의
+약 0.96배로 확인되었다. 실험이 계속 진행되면서
+각 층간변위비 단계마다 BS-1.2의 정방향 유효강성
+이 BS-0.8의 정방향 유효강성에 비하여 지속적으로
+낮게 측정되었다. BS-0.8의 초기 유효강성은 정방향
+15.82kN/mm, 부방향 9.19kN/mm로 측정되어,
+BS-1.2와 BS-0.8의 초기 유효강성은 C-1.2의
+11.22kN/mm, 7.42kN/mm보다 정방향이 약 1.21배
+와 1.41배, 부방향이 약 1.29배와 1.24배 높다는 것
+이 확인되었다. 실험종료시점인 층간변위비 4.5%에
+서 BS-1.2와 BS-0.8의 정방향과 부방향 유효강성은
+각각 1.53kN/mm, 0.88kN/mm와 1.64kN/mm,
+1.22kN/mm로 C-1.2의 1.41kN/mm, 0.77kN/mm보
+다 정방향이 약 1.08배와 1.16배, 부방향이 약 1.14
+배와 1.58배 높게 측정되었다. 이를 통해 보강 시험
+체가 시험 시작부터 종료시점까지 지속적으로 무보
+강 시험체보다 높은 유효강성을 보이고 있음을 알
+수 있다.
+<Fig. 8> Effective stiffness
+<Table 4> Effective stiffness
+drift
+ratio
+C-1.2
+(kN/mm)
+BS-1.2
+(kN/mm)
+BS-0.8
+(kN/mm)
+(%) + - + - + -
+0.2 11.22 7.42 12.60 9.6 15.82 9.19
+0.25 11.26 6.90 11.66 8.67 14.44 8.59
+0.35 9.46 6.49 10.22 8.03 12.16 8.24
+0.5 8.37 5.97 8.8 7.23 10.21 7.88
+0.75 7.15 5.33 7.60 6.28 8.60 7.07
+1 6.26 4.61 6.86 5.20 7.53 6.07
+1.4 4.74 3.30 5.27 3.75 5.69 4.36
+1.75 3.68 2.59 4.15 3.08 4.51 3.53
+2.2 2.93 1.99 3.30 2.42 3.62 2.78
+2.75 2.35 1.61 2.72 1.97 2.97 2.22
+3.5 1.81 1.27 2.12 1.44 2.18 1.60
+4.5 1.41 0.77 1.53 0.88 1.64 1.22
+3.4 에너지 소산 능력
+층간변위비에 따른 시험체별 누적 에너지 소산량을
+<Fig. 9>와 <Table 5>에 나타내었다.
+C-1.2와 BS-1.2의 누적 에너지 소산량은 약
+54776.18kN·mm, 64046.32kN·mm로, 보-상부기둥의
+강성비가 동일하게 1.2인 상황에서 보강 시험체의 누
+적 에너지 소산량이 무보강 시험체 보다 약 1.17배 더
+높게 측정되었다. 보-상부기둥의 강성비가 0.84인 시
+험체 BS-0.8의 누적 에너지 소산량은 76458.78kN·mm
+로 BS-1.2와 비교하여 약 1.19배 더 높게 측정되었다.
+이를 통해 RBS 보강 공법은 상부와 하부의 강성비 차
+이에 의한 비틀림에 효과적으로 대응하고, 철근콘크리
+트 기둥의 내진성능을 향상시킴을 확인하였다. 또한
+정승환․김윤성․이영학
+56 _ 제24권 제4호 통권 98호, 2024. 12
+보-기둥 강성비의 차이가 클수록 기둥의 비틀림이 심
+해져 내진성능이 하락함을 확인하였다.
+<Fig. 9> Energy dissipation
+<Table 5> Accumulated energy dissipation
+capacity
+drift ratio
+(%)
+C-1.2
+(kN‧mm)
+BS-1.2
+(kN‧mm)
+BS-0.8
+(kN‧mm)
+0.2 92.95 104.91 132.80
+0.25 181.22 193.26 236.42
+0.35 326.11 382.00 424.00
+0.5 618.58 751.70 811.31
+0.75 1209.37 1443.86 1521.38
+1 2127.02 2544.96 2894.83
+1.4 5024.48 5766.98 6869.60
+1.75 8995.51 10255.47 12538.57
+2.2 15252.91 17468.53 21180.18
+2.75 24364.21 28460.31 33917.29
+3.5 37754.10 43904.55 51795.49
+4.5 54776.18 64046.32 76458.78
+4. 결론
+본 연구에서는 비틀림에 효과적으로 대응하고, 손
+상 시 교체가 용이한 RBS 시스템을 제안했다. 비틀림
+거동을 고려하기 위해 상부 및 하부의 기둥의 강성비
+를 다르게 한 시험체를 제작하고 제안한 보강공법을
+적용하여 기둥의 구조성능을 실험적으로 평가하고자
+하였으며, 주요 결론은 다음과 같다.
+1) 무보강 시험체와 보강 시험체 모두 유사한 층간
+변위비에서 휨균열이 발생하기 시작하였으나 이후 하
+중이 증가할수록 무보강 시험체 대비 보강 시험체에
+발생하는 균열의 크기와 규모가 적은 것으로 관찰되
+었다. 상부기둥의 강성이 큰 시험체 BS-0.8이 상부기
+둥의 강성이 작은 시험체 BS-1.2에 비하여 발생된 균
+열의 폭과 개수가 적게 발생하였다. 보강 시험체 모두
+상부기둥-보를 보강하는 브레이스의 휨이 하부기둥-
+보를 보강하는 브레이스의 휨보다 선행적으로 발생하
+였다. 상부 기둥과 하부 기둥의 보-기둥 강성비의 차
+이가 상대적으로 적은 BS-0.8는 BS-1.2보다 하부기
+둥 측면의 브레이스는 동일한 층간변위비인 2.75%에
+서 파단되었으나, 상부기둥 측면의 브레이스는 1step
+이후 층간변위비 3.5%에서 파단되었다. 실험종료 시
+점까지 보강철물의 고장력 볼트는 뽑힘 또는 전단이
+발생하지 않아 실험종료 시점까지 RBS 보강공법은
+시험체를 보강한다고 판단하였다.
+2) RBS 보강공법을 사용하여 보강한 시험체
+BS-1.2는 무보강 시험체 C-1.2에 비하여 정방향을 기
+준으로 한 최대하중이 약 1.09배로 측정되어 하중을
+효과적으로 부담했음을 확인하였다. 또한, RBS 보강
+공법을 사용한 시험체는 정방향 최대하중과 부방향
+최대하중의 차이가 무보강 시험체에 비해 일부 감소
+하였으며, 이는 보강공법이 시험체의 비틀림에 저항하
+는 데에 도움이 되었다고 판단된다.
+BS-0.8의 정방향 최대하중은 BS-1.2에 비하여 약
+1.13배 더 높게 측정되었다. BS-0.8의 최대하중은 정
+방향이 부방향에 비하여 약 1.32배로 측정되었고
+BS-1.2의 최대하중은 정방향이 부방향에 비하여 약
+1.37배로 측정되었다. 이를 통해 수직 비정형 구조물
+의 상부와 하부의 강성비의 차이가 클수록 비틀림이
+크게 발생함을 확인하였다.
+3) RBS 보강공법을 적용한 시험체는 실험 시작 시
+점부터 최대하중의 80%에 도달하는 실험 종료 시점
+까지 무보강 시험체에 비하여 더 큰 유효강성 값이
+측정되었다. 모든 시험체는 정방향에서의 유효강성이
+부방향에서의 유효강성보다 더 큰 값을 나타냈다. 보
+-상부기둥의 강성비 값이 더 큰 BS-1.2는 BS-0.8과
+비교하여 최초 일부 데이터를 제외한 대부분 유효강
+성 값이 낮게 측정되었다. 실험 후반부로 갈수록
+BS-1.2가 BS-0.8 보다 정방향과 부방향의 유효강성
+차이가 더 크게 나타났는데, 실험 후반부로 갈수록 시
+교체 가능한 강재 브레이스 시스템으로 보강한 철근 콘크리트 보-기둥 구조물의 내진성능에 관한 실험적 연구
+한국공간구조학회지 _ 57
+험체에 더 강한 힘이 주어지고, 시험체가 저항하는 힘
+에서 보강철물이 부담하는 부분이 줄어든 탓으로 보
+인다. 이를 통해 수직 비정형 구조물의 상부와 하부의
+강성비 차이가 클수록 비틀림이 크게 발생하여 내진
+성능을 감소시키고, RBS 보강공법은 보강철물 파단
+시점까지 강성을 보강하는 것으로 판단된다.
+4) 상부기둥의 보-기둥 강성비가 1.2인 보강 시험
+체는 강성비가 1.2인 무보강 시험체에 비하여 누적에
+너지 소산량이 약 1.17배 더 높았고, 상부기둥의 보-
+기둥의 강성비가 0.8인 보강 시험체는 강성비가 1.2인
+보강 시험체에 비하여 누적에너지 소산량이 약 1.19
+배 더 높게 측정되었다. RBS 보강 공법이 에너지 소
+산능력 측면에서 내진성능 향상에 기여함과 상부기둥
+과 하부기둥의 보-기둥 강성비 차이가 작을수록 누적
+에너지소산량 측면에서 내진성능이 증가함을 확인하
+였다.
+5) 수직 비정형을 가진 구조물의 경우 상부와 하부
+의 강성비 차이로 인해 비틀림이 발생하여 지진에 더
+욱 취약하다. 본 논문은 이를 확인하고자 상하부 강성
+비를 변수로 두고 실험을 진행하였으며, 실험 결과 상
+부와 하부의 강성비 차이가 클수록 비틀림이 크게 발
+생함을 확인하였다. 또한, 보강 시스템을 적용한 시험
+체의 정방향 최대하중과 부방향 최대하중의 차이가
+무보강 시험체에 비해 감소하였으며, 유효강성과 에너
+지소산능력 측면에서도 무보강 시험체에 비해 정방향
+과 부방향의 차이값이 줄어들어 제안한 RBS 보강공
+법이 상부와 하부의 강성비 차이로 인한 비틀림 보강
+에 효과적임을 확인하였다.
+감사의 글
+이 논문은 정부(과학기술정보통신부)의 재원으로
+한국연구재단의 지원을 받아 수행된 연구임(NO.
+2020R1A2C2009351, NO. RS-2023-00217322).
+References
+1. Lim, J. H., Kim, Ch. H., & Lee, Y. H.
+“Seismic Retrofit Method for Reinforcement
+Concrete Column Using Steel Rod Subjected
+to Torsional Load”. Journal of the
+Architectural Institute of korea, Vol.38,
+No.3, pp.231-239, 2022.
+DOI:https://doi.org/10.5659/JAIK.2022.38.3.231
+2. Hwang, K. M., Lim, H. W., Heo, Y. B., &
+Lee, K. M. “FEA of steel Plate Concrete
+System Model for Seismic Performance
+Retrofit of RC Frames”. Journal of
+Koreanstudies Information Service System,
+Vol.27 No.1, pp.54, 2023.
+DOI:https://kiss.kstudy.com/Detail/Ar?key=4034332
+3. So, B. C., Lee, Ch. H., & Ju, Y. K.
+“Structural Performance of RC Frame with
+SAFE Damper”. Journal of the korean
+association for spatial structures, Vol.15,
+No.1, pp.85-94, 2015.
+DOI:https://doi.org/10.9712/KASS.2015.15.1.085
+4. Kim, Y. S., Lee, J. H., & Kim, G. Ch.
+“Seismic Performance Test of Concrete
+Column Reinforced with EPFT”. Journal of
+the korean association for spatial structures,
+Vol.22, No.3, pp.73-80, 2022.
+DOI:https://doi.org/10.9712/KASS.2022.22.3.73
+5. Kim, Y. S., Kim, M. S., & Lee, Y. H. “An
+Experimental Study on Seismic Performance
+of Reinforced Concrete Beam-Column
+Retrofitted with Replaceable Steel Haunch
+System”. Journal of the korean association
+for spatial structures, Vol.24, NO.1, pp.81-
+88, 2024.
+DOI:https://doi.org/10.9712/KASS.2024.24.1.81
+6. Akbar, J., Ahmad, N., & Alam, B.
+“Response modification factor of haunch
+retrofitted reinforced concrete frames”.
+Journal of Performance of Constructed
+Facilities, Vol.34 No.6, 04020115, 2020.
+DOI:https://doi.org/10.1061/(ASCE)CF.1943-5509.0001525
+7. 국가건설기준센터, 2022. KDS 14 20 00 콘크리
+트구조 설계 (강도설계법)
+8. Ghayeb, H. H., Razak, H. A., & Sulong, N.
+정승환․김윤성․이영학
+58 _ 제24권 제4호 통권 98호, 2024. 12
+R. “Development and testing of hybrid
+precast concrete beam-to-column connections
+under cyclic loading”, Construction and
+Building Materials, 151, 258-278, 2017
+DOI:https://doi.org/10.1016/j.conbuildmat.2017.05.137
+9. Yin, S., Yang, Y., Ye, T., & Li, Y.
+“Experimental research on seismic behavior
+of reinforced concrete columns strengthened
+with TRC under corrosion environment”,
+Journal of Structural Engineering, Vol. 143.
+Issue 5, 2016
+DOI:https://doi.org/10.1061/(ASCE)ST.1943-541X.0001713
+10. Del Zoppo, M., Di Ludovico, M., Balsamo,
+A., Prota, A., & Manfredi, G. “FRP for
+seismic strengthening of shear controlled
+RC columns: Experience from earthquakes
+and experimental analysis”, Composites
+Part B: Engineering, 129, 47-57, 2017
+DOI:https://doi.org/10.1016/j.compositesb.2017.07.028
+11. Truong, G. T., Kim, J. C., & Choi, K. K.
+“Seismic performance of reinforced concrete
+columns retrofitted by various methods”,
+Engineering Structures, 134, 217-235, 2017
+DOI:https://doi.org/10.1016/j.engstruct.2016.12.046
+12. Huang, H., Guo, M., Zhang, W., & Huang,
+M. “Seismic behavior of strengthened RC
+columns under combined loadings”, Journal
+of Bridge Engineering, Vol. 27, Issue 6, 2022
+DOI:https://doi.org/10.1061/(ASCE)BE.1943-5592.0001871
+13. Del Zoppo, M., Di Ludovico, M., Balsamo,
+A., Prota, A., & Manfredi, G. “FRP for
+seismic strengthening of shear controlled
+RC columns: Experience from earthquakes
+and experimental analysis”, Composites
+Part B: Engineering, 129, 47-57, 2017
+DOI:https://doi.org/10.1016/j.compositesb.2017.07.028
+14. Tsonos, A. G., “Lateral load response of
+strengthened reinforced concrete beam-
+tocolumn joints“, ACI Structural Journal,
+Vol. 96, pp.46-56, 1999
+DOI:https://doi.org/10.14359/595

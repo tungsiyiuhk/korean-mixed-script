@@ -54,29 +54,36 @@ korean-mixed-script/
 │   ├── analyze_papers.js        # 技術論文漢字語密度分析器
 │   ├── papers_section.js        # 報告第柒節「技術論文實測」HTML 產生模組
 │   └── build_report.js          # 主報告產生器 → docs/report.html
-└── data/
-    ├── constitution_transcriptions.json  # 2026 憲法 8 段：原文／混寫／語譯／註釋
-    ├── old_1948_excerpts.json            # 1948 年 선전원수책 引文
-    ├── 1948_5.txt、1948_6.txt            # 《선전원수책》1948 年第 5、6 號 Wikisource OCR 全文
-    ├── vocabulary.json                   # 98 條詞彙彙編
-    ├── papers_analysis.json              # 9 份論文樣本統計、高頻詞、未匹配詞
-    ├── source_pages.json                 # Wikisource 原始頁面 wikitext（憲法、1948 刊物、규범집）
-    ├── encyclopedia.json                 # 中文／韓文維基百科背景條目摘要
-    └── ko_sino_lexicon.json              # 14,006 條 Sin-Korean 詞典（來自 Kaikki／Wiktionary）
+├── data/
+│   ├── constitution_transcriptions.json  # 2026 憲法 8 段：原文／混寫／語譯／註釋
+│   ├── old_1948_excerpts.json            # 1948 年 선전원수책 引文
+│   ├── 1948_5.txt、1948_6.txt            # 《선전원수책》1948 年第 5、6 號 Wikisource OCR 全文
+│   ├── vocabulary.json                   # 98 條詞彙彙編
+│   ├── papers_analysis.json              # 9 份論文樣本統計、高頻詞、未匹配詞
+│   ├── source_pages.json                 # Wikisource 原始頁面 wikitext（憲法、1948 刊物、규범집）
+│   ├── encyclopedia.json                 # 中文／韓文維基百科背景條目摘要
+│   ├── ko_sino_lexicon.json              # 14,006 條 Sin-Korean 詞典（來自 Kaikki／Wiktionary）
+│   ├── ko_sino_lexicon_full.json         # 258,972 條完整詞典（표준국어대사전 + Kaikki）
+│   ├── dprk/                             # 北韓《김일성종합대학학보》5 期 PDF + 抽取文字
+│   └── rok/                              # 南韓 KoreaScience 5 篇 PDF + 抽取文字
+└── vendor/
+    ├── stdict.tar.gz                     # 표준국어대사전 XML 壓縮檔（45MB；解壓即 vendor/stdict/）
+    ├── kaikki-ko.jsonl.gz                # Kaikki Korean Wiktionary dump
+    ├── stdict_sample.xml                 # 표준국어대사전 樣本
+    └── unpdf/                            # PDF 文字抽取工具（MIT）
 ```
 
 ### 為咩有啲檔案唔入倉？
-以下檔案因為**體積大**或**版權／授權費事**，已排除喺 repo 之外，但可以按下面步驟重建：
+完整第三方資料（論文 PDF、完整詞典、辭典壓縮檔）而家**已收入 repo**。唯一仍然排除嘅係
+`vendor/stdict/` 解壓後嘅 XML 資料夾（約 442MB）——因為 `vendor/stdict.tar.gz`（45MB）已經
+包含同一批 XML，解壓即可還原，冇必要重複存放。
 
 | 排除檔案 | 原因 | 重建方法 |
 |---|---|---|
-| `vendor/stdict/`（약 442MB XML） | 第三方詞典鏡像，體積大 | 下載 `spellcheck-ko/korean-dict-nikl-stdict` 解壓到 `vendor/stdict/` |
-| `vendor/kaikki-ko.jsonl.gz`（約 21.6MB） | 第三方辭典資料 | 由 https://kaikki.org/dictionary/Korean/ 下載 |
-| `data/ko_sino_lexicon_full.json`（約 6.6MB） | 由第三方詞典衍生的完整詞典 | 執行 `node scripts/build_lexicon2.js` |
-| `data/dprk/`、`data/rok/`（PDF 同全文抽取） | 論文版權；只保留統計結果同少量引用 | 由 Internet Archive／KoreaScience 重新下載再抽文字（見下） |
+| `vendor/stdict/`（약 442MB XML） | 同 `vendor/stdict.tar.gz` 重複，體積大 | `tar -xzf vendor/stdict.tar.gz -C vendor/stdict --strip-components=1` |
 
 ## 重建步驟
-要求：**Node.js 24+**；處理論文 PDF 需要 `npm install unpdf`；需要網絡連線到 Wikimedia、Archive.org、KoreaScience、GitHub、Kaikki。
+要求：**Node.js 24+**；處理論文 PDF 需要 `npm install unpdf`（需網絡）；重新抓取原始文本（`fetch.js`／`fetch2.js`）需連線 Wikimedia。
 
 ### A. 只重新產生報告（資料已包含喺 `data/`）
 ```bash
@@ -92,30 +99,24 @@ node scripts/fetch2.js   # → data/1948_5.txt, data/1948_6.txt
 ```
 
 ### C. 重建詞典
-```bash
-mkdir -p vendor
-curl -L -o vendor/kaikki-ko.jsonl.gz \
-  https://kaikki.org/dictionary/Korean/kaikki.org-dictionary-Korean.jsonl.gz
-node scripts/build_lexicon.js        # → data/ko_sino_lexicon.json（14,006 條）
+`vendor/` 已包含 `kaikki-ko.jsonl.gz` 同 `stdict.tar.gz`，直接重建即可：
 
-# 下載 표준국어대사전 XML（spellcheck-ko/korean-dict-nikl-stdict）到 vendor/stdict/
-# 例如用 GitHub tarball 解壓：
-#   curl -L -o stdict.tar.gz https://codeload.github.com/spellcheck-ko/korean-dict-nikl-stdict/tar.gz/refs/heads/master
-#   mkdir -p vendor/stdict && tar -xzf stdict.tar.gz -C vendor/stdict --strip-components=1
+```bash
+node scripts/build_lexicon.js        # → data/ko_sino_lexicon.json（14,006 條；讀 vendor/kaikki-ko.jsonl.gz）
+
+# 解壓 표준국어대사전 XML 到 vendor/stdict/（已 gitignore）
+mkdir -p vendor/stdict
+tar -xzf vendor/stdict.tar.gz -C vendor/stdict --strip-components=1
 node scripts/build_lexicon2.js       # → data/ko_sino_lexicon_full.json（258,972 條）
 ```
 
 ### D. 重跑技術論文實測
-1. 下載北韓 PDF（Internet Archive [`KISU_journal`](https://archive.org/details/KISU_journal) 嘅 `Vol65-Physics-04.pdf`、`Vol65-Chemistry-04.pdf`、`Vol65-Information_Science-04.pdf`、`Vol65-Life_Science-04.pdf`、`Vol65-Mathmatics-04.pdf`）到 `data/dprk/raw/`。
-2. 下載 4 篇南韓 PDF 到 `data/rok/raw/`（ID 見上表；URL 格式 `https://koreascience.kr/article/<ID>.pdf`）。
-3. 安裝依賴並抽文字：
+論文 PDF 已收入 `data/dprk/raw/` 同 `data/rok/raw/`，只需抽文字再分析：
+
 ```bash
 npm install unpdf
 node scripts/extract_pdf_text.mjs data/dprk/raw/*.pdf data/rok/raw/*.pdf
-# 每個 PDF 會生成同名 *_text.txt
-```
-4. 分析：
-```bash
+# 每個 PDF 會生成同名 *_text.txt（已收入 repo）
 node scripts/analyze_papers.js   # → data/papers_analysis.json
 node scripts/build_report.js     # → docs/report.html
 ```
@@ -138,17 +139,17 @@ node scripts/build_report.js     # → docs/report.html
   - `data/source_pages.json`（118,763 B）：2026 年憲法全文（26,437 字元）、2016 年憲法全文（26,019 字元）、1948 年《선전원수책》第 5、6 號 Wikisource 頁面同《조선말 규범집》目錄（合共 6 頁原始 wikitext）。
   - `data/1948_5.txt`、`data/1948_6.txt`（約 50 KB + 48 KB）：1948 年《선전원수책》第 5、6 號 Wikisource OCR 全文。
   - `data/encyclopedia.json`（62 KB）：中文／韓文維基百科 6 篇背景條目全文 extract（CC BY-SA）。
-  - `data/ko_sino_lexicon.json`（327 KB）：由 Kaikki／Wiktionary 衍生嘅 14,006 條「한자어」詞典；以及漢字轉寫、詞彙、歷史引文、論文統計等 JSON。
-- **已保留喺本機、但唔入公開 repo**（版權／第三方資料原因；本機位置 `/sdcard/Download/mixed-script/data/`）：
-  - 北韓《김일성종합대학학보》5 期 PDF（約 70 MB）＋南韓 KoreaScience 5 篇 PDF（約 9.6 MB，其中 4 篇用於分析）＋全部 PDF 抽取文字（約 1.7 MB）。
-  - 完整韓語「한자어」詞典 `ko_sino_lexicon_full.json`（6.6 MB，由 표준국어대사전 XML 建構）。
-  - 1948 年頁面渲染 HTML（約 150 KB）。
-- **冇保留**：更舊版本嘅 Wikisource 歷史修訂全文、其他年份期刊、原始掃描 PDF 以外嘅圖像。
+  - `data/ko_sino_lexicon.json`（327 KB）：由 Kaikki／Wiktionary 衍生嘅 14,006 條「한자어」詞典。
+  - `data/ko_sino_lexicon_full.json`（6.6 MB）：由 표준국어대사전 + Kaikki 衍生嘅 258,972 條完整詞典。
+  - `data/dprk/`（約 71 MB）：北韓《김일성종합대학학보》5 期 PDF + 抽取文字。
+  - `data/rok/`（約 9.6 MB）：南韓 KoreaScience 5 篇 PDF + 抽取文字（其中 4 篇用於分析）。
+  - `vendor/`（約 75 MB）：`stdict.tar.gz`（45 MB）、`kaikki-ko.jsonl.gz`（21 MB）、`stdict_sample.xml`、`unpdf/`。
+- **仍然排除**：`vendor/stdict/` 解壓後 XML（442 MB，可由 `stdict.tar.gz` 還原）、1948 年頁面渲染 HTML（約 150 KB，`.txt` 已收入）、更舊版本 Wikisource 歷史修訂全文、其他年份期刊、原始掃描 PDF 以外嘅圖像。
 
 ## 授權與來源
 - **原創工作（代碼、報告文字、漢字轉寫、彙編整理）**：均由 **DeepSeek** 生成，依 **CC BY-NC-SA 4.0**（https://creativecommons.org/licenses/by-nc-sa/4.0/）授權；詳見 `LICENSE`。
-- **授權範圍聲明**：本協議**僅適用於原創工作**；援引、引用或轉載之第三方資料僅供學術／語言學分析用途，其著作權仍屬原權利人，本倉庫不對其作出任何授權或再授權（版權法律避險）。詳見 `LICENSE` 末段及 `NOTICE.md`。
+- **授權範圍聲明**：本協議**僅適用於原創工作**；第三方資料（論文 PDF、詞典、辭典壓縮檔等）**不受 CC BY-NC-SA 覆蓋**，其著作權／資料庫權利仍屬原權利人，僅供學術／語言學分析與復現用途收錄（版權法律避險）。詳見 `LICENSE` 末段及 `NOTICE.md`。
 - **引文來源**：韓文維基文庫《조선민주주의인민공화국 사회주의헌법》（2026 年修訂版）、《선전원수책》1948 年第 5、6 號（只引用短段作學術分析）；中文維基百科〈漢諺混寫〉〈朝鮮漢字〉、韓文維基百科〈한글전용과 국한문혼용〉（CC BY-SA 4.0）。
-- **詞典使用**：`data/ko_sino_lexicon.json` 由 Kaikki.org／English Wiktionary 資料衍生（CC BY-SA 4.0，署名歸 Wiktionary 貢獻者）；完整 표준국어대사전 衍生詞典唔入倉。
-- **技術論文**：只保留統計結果同少量詞語引用，PDF 同全文抽取文字**唔會重新散布**；請透過原始來源（Internet Archive、KoreaScience）取閱，並遵守各刊版權條款。
+- **詞典使用**：`data/ko_sino_lexicon.json` 由 Kaikki.org／English Wiktionary 資料衍生（CC BY-SA 4.0，署名歸 Wiktionary 貢獻者）；`data/ko_sino_lexicon_full.json` 由 국립국어원 표준국어대사전 XML 衍生（經 `spellcheck-ko/korean-dict-nikl-stdict` 鏡像），底層辭典資料權利歸原權利人。
+- **技術論文**：`data/dprk/`、`data/rok/` 已收入完整 PDF 同抽取文字（供復現用）；論文版權屬各刊／作者，請遵守各刊版權條款。
 - 完整來源清單見 `NOTICE.md` 及報告第捌節。

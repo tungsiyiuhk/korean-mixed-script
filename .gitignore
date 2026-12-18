@@ -3,9 +3,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 __pycache__/
-vendor/
-data/dprk/
-data/rok/
-data/ko_sino_lexicon_full.json
+vendor/stdict/
 data/1948_*.html
 data/조선말_*.txt
