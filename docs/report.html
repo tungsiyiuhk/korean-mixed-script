@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c1a17">
+<title>漢諺混寫彙編 · 以朝鮮民主主義人民共和國文本為例</title>
+<style>
+  :root{ --bg:#e9e1d2; --paper:#fbf7ef; --ink:#1f1c18; --muted:#6b6255; --line:#d3c5ae; --red:#a8321f; --indigo:#1f3a5f; --gold:#a67c2e; --soft:#f3ecdf; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:15px/1.88 "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; }
+  a{ color:var(--indigo); text-decoration:none; } a:hover{ text-decoration:underline; }
+  .serif{ font-family:"Noto Serif CJK TC","Noto Serif CJK KR","Songti TC",serif; }
+  .han{ font-family:"Noto Serif CJK TC","Noto Serif CJK KR","Songti TC",serif; }
+  .nk{ font-family:"Noto Sans CJK KR","Noto Sans CJK TC","Malgun Gothic",system-ui,sans-serif; color:#2b2722; }
+  .hero{ position:relative; overflow:hidden; background:radial-gradient(130% 120% at 90% 0%,#33291f 0%,#1e1a16 55%,#12100d 100%); color:#f2e7d3; border-bottom:4px solid var(--red); }
+  .hero::before{ content:"漢諺"; position:absolute; right:-18px; bottom:-46px; font:700 170px/1 "Noto Serif CJK TC",serif; letter-spacing:-.08em; color:rgba(255,225,190,.045); pointer-events:none; white-space:nowrap; }
+  .hero-in{ position:relative; max-width:980px; margin:0 auto; padding:44px 20px 52px; display:flex; gap:20px; align-items:flex-start; }
+  .seal{ flex:none; width:70px; height:70px; border-radius:8px; border:2px solid #e8c596; background:linear-gradient(145deg,#b23a22,#7f2012); display:grid; place-items:center; color:#ffe8cb; font:700 37px/1 "Noto Serif CJK TC",serif; transform:rotate(-3deg); box-shadow:0 6px 18px rgba(0,0,0,.35); }
+  .eyebrow{ font-size:11px; letter-spacing:.28em; color:#e3b983; margin-bottom:8px; }
+  .hero h1{ font:600 clamp(28px,6vw,46px)/1.2 "Noto Serif CJK TC",serif; margin:0 0 6px; letter-spacing:.08em; }
+  .hero .hangul{ font:500 14px/1.6 "Noto Sans CJK KR",sans-serif; color:#d9c5a8; letter-spacing:.04em; margin-bottom:12px; }
+  .hero p{ margin:0; max-width:700px; color:#e6d8c2; font-size:14.5px; line-height:1.9; }
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+  .chips span{ font-size:11.5px; border:1px solid rgba(235,205,165,.28); background:rgba(255,255,255,.05); color:#f0dfc4; padding:4px 11px; border-radius:2px; letter-spacing:.06em; }
+  @media (max-width:620px){ .hero-in{ padding:30px 16px 36px; gap:14px; } .seal{ width:52px; height:52px; font-size:27px; } .hero p{ font-size:13.5px; } }
+  .topnav{ position:sticky; top:0; z-index:40; background:rgba(251,247,239,.95); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+  .topnav::-webkit-scrollbar{ display:none; }
+  .topnav .inner{ max-width:980px; margin:0 auto; display:flex; gap:4px; padding:8px 14px; white-space:nowrap; }
+  .topnav a{ font-size:12px; color:#3e372d; padding:5px 10px; border-radius:2px; letter-spacing:.04em; }
+  .topnav a b{ color:var(--red); margin-right:4px; font-weight:700; }
+  .topnav a:hover{ background:#f0e7d8; text-decoration:none; }
+  main{ max-width:980px; margin:0 auto; padding:8px 16px 20px; }
+  .sec{ position:relative; background:var(--paper); border:1px solid var(--line); box-shadow:0 2px 12px rgba(70,50,25,.06); margin:20px 0; padding:28px 32px 32px; scroll-margin-top:56px; }
+  .sec::before{ content:""; position:absolute; left:0; right:0; top:6px; height:3px; border-top:1px solid var(--red); border-bottom:1px solid var(--red); opacity:.55; }
+  @media (max-width:700px){ .sec{ padding:22px 15px 24px; margin:12px 0; } main{ padding:4px 8px 12px; } }
+  .sec-kicker{ font-size:10.5px; letter-spacing:.28em; color:var(--red); margin:2px 0 4px; font-weight:600; }
+  .sec h2{ font:600 clamp(20px,4.2vw,27px)/1.4 "Noto Serif CJK TC",serif; margin:0 0 10px; letter-spacing:.04em; }
+  .sec h2 .num{ display:inline-block; min-width:1.6em; color:var(--red); }
+  h3{ font:600 16.5px/1.5 "Noto Serif CJK TC",serif; margin:24px 0 8px; color:#2b241c; }
+  p{ margin:9px 0; line-height:1.92; color:#322c24; }
+  ul,ol{ margin:8px 0; padding-left:1.35em; } li{ margin:5px 0; line-height:1.85; color:#332d25; }
+  .muted{ color:var(--muted); font-size:12.5px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0; }
+  @media (max-width:660px){ .grid2,.grid3{ grid-template-columns:1fr; } }
+  .box{ border:1px solid var(--line); background:#f8f2e6; padding:12px 14px; border-radius:3px; }
+  .box b.t{ display:block; font:600 13.5px/1.5 "Noto Serif CJK TC",serif; color:var(--red); margin-bottom:3px; }
+  .box p{ margin:0; font-size:13px; line-height:1.8; color:#443b2f; }
+  .quote-rule{ border-left:3px solid var(--red); padding:8px 14px; background:#f6eee1; font-size:13.5px; line-height:1.85; margin:14px 0; color:#3a3228; }
+  .quote-rule.teal{ border-left-color:var(--indigo); background:#eef2f6; }
+  .tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px 0; }
+  table.tbl{ width:100%; border-collapse:collapse; font-size:13px; background:#fffdf8; border:1px solid var(--line); min-width:520px; }
+  table.tbl th{ background:#efe6d6; text-align:left; padding:8px 10px; font-weight:600; border-bottom:1px solid var(--line); color:#3d352b; white-space:nowrap; }
+  table.tbl td{ padding:8px 10px; border-bottom:1px solid #e9dfcf; vertical-align:top; line-height:1.75; color:#302a22; }
+  table.tbl tr:last-child td{ border-bottom:0; }
+  td.big{ font-size:24px; line-height:1.2; color:var(--indigo); }
+  .han{ color:#1c2f4d; }
+  .tl{ list-style:none; margin:14px 0 6px; padding:0 0 0 22px; position:relative; }
+  .tl::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--red),var(--line)); }
+  .tl li{ position:relative; display:flex; gap:12px; margin:0 0 14px; padding:0; }
+  .tl li::before{ content:""; position:absolute; left:-21px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 2px var(--paper); }
+  .tl-year{ flex:0 0 78px; font:600 13px/1.7 "Noto Serif CJK TC",serif; color:var(--red); padding-top:2px; }
+  .tl-card b{ display:block; font:600 14.5px/1.5 "Noto Serif CJK TC",serif; }
+  .tl-card p{ margin:2px 0 0; font-size:13px; line-height:1.8; color:#433b30; }
+  @media (max-width:520px){ .tl{ padding-left:18px; } .tl-year{ flex-basis:58px; font-size:12px; } }
+  .modebar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0; padding:10px 12px; border:1px solid var(--line); background:#f3ecdf; border-radius:3px; }
+  .modebar button{ appearance:none; border:1px solid var(--line); background:#fffdf8; color:#3d352c; padding:7px 13px; font:13px/1.4 "Noto Sans CJK TC",sans-serif; cursor:pointer; border-radius:2px; }
+  .modebar button.on{ background:var(--red); border-color:var(--red); color:#fff8ec; }
+  .modebar .legend{ font-size:11.5px; color:var(--muted); margin-left:4px; }
+  .excerpt{ border:1px solid var(--line); background:#fffdf8; margin:12px 0; }
+  .ex-head{ display:flex; align-items:center; gap:10px; padding:8px 12px; background:#efe6d6; border-bottom:1px solid var(--line); }
+  .ex-no{ font:600 11px/1.4 ui-monospace,monospace; color:var(--red); letter-spacing:.06em; }
+  .ex-label{ font:600 13px/1.4 "Noto Serif CJK TC",serif; color:#2b251e; }
+  .ex-ratio{ margin-left:auto; font-size:11px; color:var(--muted); border:1px solid var(--line); padding:1px 7px; border-radius:99px; background:#fbf7ef; white-space:nowrap; }
+  .ex-body{ padding:14px 16px 8px; }
+  .ex-body .orig,.ex-body .mixed{ font:500 clamp(16px,2.6vw,19px)/2.05 "Noto Serif CJK KR","Noto Serif CJK TC","Noto Serif CJK KR",serif; letter-spacing:.01em; word-break:keep-all; overflow-wrap:anywhere; }
+  .ex-body .orig{ display:none; font-family:"Noto Sans CJK KR","Noto Sans CJK TC",sans-serif; }
+  .ex-body .mixed{ display:block; color:#182a43; }
+  body.show-orig .ex-body .orig{ display:block; }
+  body.show-orig .ex-body .mixed{ display:none; }
+  .ex-zh{ margin:0 12px 0; padding:9px 4px 8px; border-top:1px dashed var(--line); font-size:13.5px; line-height:1.85; color:#4b4237; }
+  .ex-notes{ padding:0 12px 12px; display:flex; flex-direction:column; gap:5px; }
+  .exnote{ font-size:12px; line-height:1.7; color:#5e5446; }
+  .exnote b{ color:var(--indigo); margin-right:6px; }
+  .exnote .nk{ margin-right:6px; color:#8a7c68; }
+  .oldcard{ border:1px solid #cbb896; background:linear-gradient(180deg,#f6ecd8,#f0e2c7); margin:12px 0; box-shadow:inset 0 0 0 3px rgba(255,255,255,.35); }
+  .oldhead{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-bottom:1px dashed #c8b28e; font:600 13px/1.4 "Noto Serif CJK TC",serif; color:#4f3a22; }
+  .oldbadge{ background:#7f2012; color:#fff2df; font:600 10.5px/1.4 ui-monospace,monospace; padding:2px 7px; border-radius:2px; letter-spacing:.04em; }
+  .oldtext{ padding:14px 16px 10px; font:500 15.5px/2 "Noto Serif CJK KR","Noto Serif CJK TC",serif; color:#2e2318; overflow-wrap:anywhere; }
+  .oldzh{ padding:8px 16px; border-top:1px dashed #c8b28e; font-size:13px; color:#4a3c2c; line-height:1.85; }
+  .oldnote{ padding:0 16px 12px; font-size:12px; color:#6c5a43; line-height:1.75; }
+  .vfilters{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .vf{ appearance:none; border:1px solid var(--line); background:#fffdf8; color:#443b30; border-radius:99px; padding:5px 12px; font:12.5px/1.4 "Noto Sans CJK TC",sans-serif; cursor:pointer; }
+  .vf.on{ background:var(--indigo); border-color:var(--indigo); color:#fff8ec; }
+  #vsearch{ width:100%; border:1px solid var(--line); background:#fffdf8; padding:9px 12px; font:14px/1.5 "Noto Sans CJK TC",sans-serif; color:var(--ink); border-radius:2px; margin:4px 0 8px; }
+  .vlist{ max-height:520px; overflow:auto; border:1px solid var(--line); background:#fffdf8; }
+  .vlist table.tbl{ border:0; min-width:560px; margin:0; }
+  .vlist table.tbl th{ position:sticky; top:0; z-index:2; }
+  .vcount{ font-size:12px; color:var(--muted); margin:4px 0 14px; }
+  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0; }
+  .stat{ border:1px solid var(--line); background:#f8f2e6; padding:12px 14px; }
+  .stat b{ display:block; font:600 25px/1.2 "Noto Serif CJK TC",serif; color:var(--red); font-variant-numeric:tabular-nums; }
+  .stat span{ display:block; font-size:11.5px; color:var(--muted); letter-spacing:.05em; margin-top:2px; }
+  .bar-row{ display:flex; align-items:center; gap:9px; margin:6px 0; font-size:12.5px; }
+  .bar-lab{ flex:0 0 84px; color:#3d362d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar-track{ flex:1; height:13px; background:#ebe2d2; border:1px solid #dcd0bc; overflow:hidden; }
+  .bar-fill{ display:block; height:100%; background:linear-gradient(90deg,#a8321f,#c96a3d); }
+  .bar-val{ flex:0 0 82px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .bar-val em{ font-style:normal; font-size:10.5px; color:#9a8d79; }
+  .hchips{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .hchip{ position:relative; display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:#fffdf8; padding:4px 8px 5px; min-width:58px; overflow:hidden; }
+  .hchip b{ font-size:18px; line-height:1.2; color:var(--indigo); }
+  .hchip em{ font-style:normal; font-size:10.5px; color:var(--muted); margin-left:auto; }
+  .hchip i{ position:absolute; left:0; bottom:0; height:2px; background:var(--gold); display:block; }
+  .codebox{ font:12px/1.7 ui-monospace,"SFMono-Regular",Menlo,monospace; border:1px solid var(--line); background:#f4ede0; padding:10px 12px; overflow-x:auto; white-space:pre; color:#3e3529; margin:10px 0; }
+  footer{ max-width:980px; margin:0 auto; padding:6px 16px 44px; color:#6a6153; font-size:11.5px; line-height:1.95; }
+  footer a{ color:#46658d; }
+  .backtop{ float:right; font-size:11px; color:var(--muted); font-weight:400; }
+  .srcs li{ font-size:12.5px; margin:5px 0; line-height:1.8; word-break:break-all; }
+  sup.cite a{ font-size:10px; color:var(--red); }
+  .reg{ display:inline-block; font-size:10.5px; line-height:1.5; padding:1px 7px; border-radius:2px; letter-spacing:.05em; font-weight:600; white-space:nowrap; }
+  .reg-dprk{ background:#f4e1dc; color:#8a2617; }
+  .reg-rok{ background:#e1e8f2; color:#1f3a5f; }
+  .pwords{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .pword{ display:inline-flex; align-items:baseline; gap:4px; border:1px solid var(--line); background:#fffdf8; padding:2px 7px; font-size:11.5px; line-height:1.6; }
+  .pword b{ color:var(--indigo); font-weight:600; font-size:13px; }
+  .pword em{ font-style:normal; color:var(--muted); font-size:10px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="seal">諺</div>
+    <div>
+      <div class="eyebrow">MIXED SCRIPT READER · 國漢文混用 · 국한문혼용</div>
+      <h1>漢諺混寫彙編</h1>
+      <div class="hangul">한자와 한글을 함께 쓰는 글 · 以朝鮮民主主義人民共和國文本為例</div>
+      <p>一份關於「漢字＋諺文」混寫制度嘅分析同文本彙編：由 1443 年訓民正音講到 1949 年北韓廢除漢字，再到 2026 年北韓憲法。核心部分係將北韓官方諺文文本逐句還原成漢諺混寫，並收錄 1948 年北韓刊物上仍然使用漢字嘅原文。2026-12-19 更新：加入 5 期北韓學報同 4 篇南韓理工論文，實測兩地技術文本嘅漢字語密度（詳見第柒節）。</p>
+      <div class="chips"><span>2026 北韓憲法 8 段轉寫</span><span>1948 年北韓刊物原文</span><span>98 條詞彙</span><span>新增：南北韓論文實測 56.9% vs 67.7%</span><span>語料截至 2026-12-19</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav"><div class="inner">
+  <a href="#s1"><b>壹</b>導論與歷史</a>
+  <a href="#s2"><b>貳</b>對照原理</a>
+  <a href="#s3"><b>參</b>2026 憲法轉寫</a>
+  <a href="#s4"><b>肆</b>1948 年北韓文本</a>
+  <a href="#s5"><b>伍</b>詞彙彙編</a>
+  <a href="#s6"><b>陸</b>統計分析</a>
+  <a href="#s7"><b>柒</b>論文實測</a>
+  <a href="#s8"><b>捌</b>方法、限制與來源</a>
+</div></nav>
+
+<main>
+
+<section class="sec" id="s1">
+  <div class="sec-kicker">PART I · ANALYSIS</div>
+  <h2><span class="num">壹</span>導論：乜嘢係「漢諺混寫」？<a class="backtop" href="#s1">↑</a></h2>
+  <p><b>漢諺混寫</b>（又稱<b>國漢文混用</b>、<b>韓漢混用文</b>；韓語 <span class="nk">국한문혼용／國漢文混用</span>，亦可稱 <span class="nk">한자혼용／漢字混用</span>）係用諺文同漢字一齊書寫朝鮮語嘅文字體系。原則上：<b>漢字只寫「漢字語」</b>（源自漢語嘅詞彙），<b>固有語、助詞、詞尾同外來語就用諺文</b>。呢一點同日語「漢字假名混寫」好似，但日語可以用漢字訓讀寫和語，現代韓語混寫就唔會咁做。</p>
+  <div class="grid3">
+    <div class="box"><b class="t">漢字（漢字語）</b><p>例：<span class="han">朝鮮民主主義人民共和國</span>、<span class="han">社會主義</span>、<span class="han">勞動</span>；每個音節大致對應一個漢字音。</p></div>
+    <div class="box"><b class="t">諺文（固有語・語法）</b><p>例：<span class="nk">은・의・을・하며・이다・우리・나라・온・힘있게</span>；呢啲保留諺文。</p></div>
+    <div class="box"><b class="t">混寫嘅實際作用</b><p>唔止係懷舊：漢字可以即時區分同音詞（例如 <span class="nk">사과</span>＝<span class="han">沙果</span>／<span class="han">謝過</span>），令閱讀更精準。</p></div>
+  </div>
+
+  <h3>歷史脈絡：由訓民正音到諺文專用</h3>
+  <ul class="tl">
+<li><span class="tl-year">1443</span><div class="tl-card"><b>訓民正音創制</b><p>世宗頒布《訓民正音》；官方文書仍以漢文為主，諺文先在民間、女性同文藝作品流通。</p></div></li><li><span class="tl-year">1894</span><div class="tl-card"><b>甲午更張</b><p>朝鮮末年公文開始大量使用「國漢文混用體」：漢字作實詞，諺文寫助詞同詞尾，同日本漢字假名混寫相似。</p></div></li><li><span class="tl-year">1910–1945</span><div class="tl-card"><b>日治時期</b><p>學校教育、報刊繼續使用漢諺混寫；后期朝鮮語教育受壓縮。</p></div></li><li><span class="tl-year">1945</span><div class="tl-card"><b>光復</b><p>半島分裂；南北都面對「諺文專用 vs 漢諺混寫」嘅文字政策選擇。</p></div></li><li><span class="tl-year">1948</span><div class="tl-card"><b>北部過渡期</b><p>《宣傳員手冊》等北部刊物仍然係混寫：日期、數字、機構名用漢字，正文多數用諺文，技術詞以括號加漢字。</p></div></li><li><span class="tl-year">1949</span><div class="tl-card"><b>北韓廢除漢字</b><p>朝鮮民主主義人民共和國喺出版物同官方文本廢除漢字、改用橫排諺文專用；但之後喺學校層面恢復漢字教育。</p></div></li><li><span class="tl-year">1952</span><div class="tl-card"><b>中國延邊朝鮮族</b><p>《東北朝鮮人民報》由漢諺混寫嘅「幹部版」改為全諺文「工農版」，全面廢除漢諺混寫。</p></div></li><li><span class="tl-year">1970</span><div class="tl-card"><b>南韓教科書諺文專用</b><p>南韓 1948 年《諺文專用法》容許必要時並用漢字；1970 年朴正熙政府推行漢字廢止，1972 年恢復中學漢文科目，但漢諺混寫逐漸退出日常。</p></div></li><li><span class="tl-year">1980s–1990s</span><div class="tl-card"><b>南韓報刊轉向</b><p>報紙、雜誌逐步停止混寫；今日南韓只喺姓名、標題、法律、醫學、學術術語等場合以括號附註漢字（漢字併記）。</p></div></li><li><span class="tl-year">今日</span><div class="tl-card"><b>兩種現實</b><p>北韓官方文本：諺文專用；學校仍教漢字（約 4,600 多個漢字收錄於 KPS 9566）。南韓：諺文為主，漢字以姓名、標題、括號附註等形式存在。</p></div></li>
+  </ul>
+  <p class="muted">資料綜合自：中文維基百科〈漢諺混寫〉〈朝鮮漢字〉、韓文維基百科〈한글전용과 국한문혼용〉、韓文維基文庫《朝鮮民主主義人民共和國社會主義憲法》同《宣傳員手冊》（선전원수책）1948 年各期。</p>
+
+  <h3>南北韓今日有咩唔同？</h3>
+  <div class="tablewrap"><table class="tbl">
+    <tr><th>項目</th><th>朝鮮民主主義人民共和國（北韓）</th><th>大韓民國（南韓）</th></tr>
+    <tr><td>官方文本</td><td>出版物、官方文書採<b>諺文專用</b>；1949 年廢除漢字，其後改為橫排。</td><td>原則上諺文；法律容許喺總統令規定情況下以括號附記漢字（漢字併記）。</td></tr>
+    <tr><td>漢字教育</td><td>出版物唔用漢字，但學校仍有漢字教學，用嚟讀舊文獻同南韓出版物；KPS 9566（1997 版）收錄 4,653 個漢字。</td><td>中學有獨立漢文科目；社會上漢字常見於姓名、標題、學術術語、交通標識等。</td></tr>
+    <tr><td>詞首 ㄹ／ㄴ</td><td><b>保留</b>：<span class="nk">로동・려행・락원・녀자・력사</span>。</td><td><b>頭音法則</b>：<span class="nk">노동・여행・낙원・여자・역사</span>。</td></tr>
+    <tr><td>常見場景</td><td>朝鮮勞動黨、最高人民會議、內閣、道／郡／里等黨政機關名；官方文本全部諺文拼寫。</td><td>姓名、新聞標題、法律／醫學／學術術語括號附註、節慶、書法等。</td></tr>
+  </table></div>
+  <div class="quote-rule">所以做「北韓文本漢字轉寫」有一個好處：北韓保留詞首 ㄹ／ㄴ，反而更貼近漢字音嘅原形，例如 <span class="nk">려행</span> 一睇就知係 <span class="han">旅行</span>，唔似南韓 <span class="nk">여행</span> 要靠詞典先知道個 ㄹ 去咗邊。但代價係：北韓拼寫同南韓差異唔止頭音，仲有部分詞彙同語法，所以唔可以盲目用南韓詞典「一對一」轉換。</div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sec-kicker">PART II · MECHANISM</div>
+  <h2><span class="num">貳</span>對照原理：諺文一個音節，對應一堆漢字<a class="backtop" href="#s2">↑</a></h2>
+  <p>漢字同諺文嘅對應「明顯」，係指兩件事：<b>第一，多數漢字語係一個諺文音節對一個漢字</b>（例如 <span class="nk">국</span>＝<span class="han">國</span>、<span class="nk">민</span>＝<span class="han">民</span>、<span class="nk">학</span>＝<span class="han">學</span>）；<b>第二，同一漢字嘅韓語讀音大致固定</b>，同中古漢語音系有規律對應。但佢<b>唔係一對一</b>：同一個諺文音節可以對應好多個同音漢字，所以實際上要「按詞揀字」。</p>
+
+  <h3>規則一：中古入聲韻尾 → 韓語收音</h3>
+  <p>中古漢語入聲韻尾 *-p、*-k、*-t 喺韓語漢字音入面有規律對應：*-p 多數變 <span class="nk">-ㅂ</span>（p），*-k 多數變 <span class="nk">-ㄱ</span>（k），*-t 多數變 <span class="nk">-ㄹ</span>（l）。呢點對轉寫好有用：見到收音就可以推測個漢字大概屬邊類。</p>
+  <div class="tablewrap"><table class="tbl">
+    <tr><th>漢字</th><th>韓語讀音</th><th>中古入聲韻尾對應</th></tr>
+<tr><td class="han big">國</td><td class="nk">국</td><td>-k（-ㄱ）</td></tr><tr><td class="han big">學</td><td class="nk">학</td><td>-k（-ㄱ）</td></tr><tr><td class="han big">百</td><td class="nk">백</td><td>-k（-ㄱ）</td></tr><tr><td class="han big">北</td><td class="nk">북</td><td>-k（-ㄱ）</td></tr><tr><td class="han big">合</td><td class="nk">합</td><td>-p（-ㅂ）</td></tr><tr><td class="han big">十</td><td class="nk">십</td><td>-p（-ㅂ）</td></tr><tr><td class="han big">法</td><td class="nk">법</td><td>-p（-ㅂ）</td></tr><tr><td class="han big">一</td><td class="nk">일</td><td>-t → -l（-ㄹ）</td></tr><tr><td class="han big">八</td><td class="nk">팔</td><td>-t → -l（-ㄹ）</td></tr><tr><td class="han big">月</td><td class="nk">월</td><td>-t → -l（-ㄹ）</td></tr><tr><td class="han big">日</td><td class="nk">일</td><td>-t → -l（-ㄹ）</td></tr><tr><td class="han big">末</td><td class="nk">말</td><td>-t → -l（-ㄹ）</td></tr>
+  </table></div>
+
+  <h3>規則二：頭音法則（南北韓唔同）</h3>
+  <p>同一個漢字，喺詞頭位置南北韓讀法可以唔同。南韓實行頭音法則：詞首 ㄹ 喺部分環境變 ㄴ，遇到 i／y 音脫落；詞首 ㄴ 遇到 i／y 音亦可以脫落。北韓就保留詞首 ㄹ／ㄴ。下表係常見例子（北韓讀音按北韓拼寫，南韓讀音按今日標準）：</p>
+  <div class="tablewrap"><table class="tbl">
+    <tr><th>漢字</th><th>北韓（保留詞首）</th><th>南韓（頭音法則）</th><th>意思</th></tr>
+<tr><td class="han big">女</td><td class="nk">녀자</td><td>여자</td><td>女子</td></tr><tr><td class="han big">李</td><td class="nk">리</td><td>이</td><td>李</td></tr><tr><td class="han big">林</td><td class="nk">림</td><td>임</td><td>林</td></tr><tr><td class="han big">羅</td><td class="nk">라</td><td>나</td><td>羅</td></tr><tr><td class="han big">柳</td><td class="nk">류</td><td>유</td><td>柳</td></tr><tr><td class="han big">龍</td><td class="nk">룡</td><td>용</td><td>龍</td></tr><tr><td class="han big">冷</td><td class="nk">랭</td><td>냉</td><td>冷</td></tr><tr><td class="han big">樂</td><td class="nk">락</td><td>낙</td><td>樂</td></tr><tr><td class="han big">來</td><td class="nk">래</td><td>내</td><td>來</td></tr><tr><td class="han big">老</td><td class="nk">로</td><td>노</td><td>老</td></tr><tr><td class="han big">良</td><td class="nk">량</td><td>양</td><td>良</td></tr><tr><td class="han big">力</td><td class="nk">력</td><td>역</td><td>力</td></tr><tr><td class="han big">立</td><td class="nk">립</td><td>입</td><td>立</td></tr><tr><td class="han big">六</td><td class="nk">륙</td><td>육</td><td>六</td></tr>
+  </table></div>
+
+  <h3>規則三：同音歧義 — 點解唔可以逐個音節硬轉？</h3>
+  <p>韓語漢字音同音字極多。最經典嘅例子係 <span class="nk">사과</span>：可以係 <span class="han">沙果</span>（蘋果），亦可以係 <span class="han">謝過</span>（道歉）。單睇諺文 <span class="nk">사과를 먹었다</span> 同 <span class="nk">사과를 했다</span>，要明白前後文先知道用邊個字。再例如 <span class="nk">수도</span> 可以係首都、水道、水稻或者修道。</p>
+  <div class="tablewrap"><table class="tbl">
+    <tr><th>諺文</th><th>可能對應漢字</th><th>中文意思</th></tr>
+<tr><td class="nk">사과</td><td class="han">沙果／謝過</td><td>蘋果／道歉</td></tr><tr><td class="nk">수도</td><td class="han">首都／水道／水稻／修道</td><td>首都／自來水管／水稻／修道</td></tr><tr><td class="nk">화장</td><td class="han">化粧／火葬</td><td>化妝／火葬</td></tr><tr><td class="nk">시장</td><td class="han">市場／市長</td><td>市場／市長</td></tr><tr><td class="nk">방화</td><td class="han">防火／放火</td><td>防火／縱火</td></tr><tr><td class="nk">전기</td><td class="han">電氣／傳記／前期</td><td>電／傳記／前期</td></tr><tr><td class="nk">기사</td><td class="han">記事／技師／騎士</td><td>報道記事／技師／騎士</td></tr>
+  </table></div>
+  <div class="quote-rule teal">所以呢份彙編嘅漢字轉寫唔係「機器直譯」：每句都係先理解語境，再揀返正確嘅漢字詞；遇到外來語、專名或者無漢字對應嘅固有語，就保留諺文。下面第捌節會列明完整方法。</div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sec-kicker">PART III · TRANSCRIPTION</div>
+  <h2><span class="num">參</span>北韓文本（一）：2026 年社會主義憲法選段<a class="backtop" href="#s3">↑</a></h2>
+  <p>以下 8 段選自韓文維基文庫所收《朝鮮民主主義人民共和國社會主義憲法》（頁面修訂時間 2026-05-25，說明載明 2026 年 3 月 23 日最高人民會議第十五屆第一次會議通過）。<b>原文係諺文專用</b>；「漢諺混寫」版本係本彙編按字詞語境逐句加上漢字，並非北韓官方文本。點擊下面掣可以切換原文同混寫；每段下面有中文語譯同關鍵詞註釋。</p>
+  <div class="modebar">
+    <button type="button" id="btnMixed" class="on">漢諺混寫（本彙編轉寫）</button>
+    <button type="button" id="btnOrig">北韓原文（諺文專用）</button>
+    <span class="legend">混寫規則：漢字語用漢字；固有語、助詞、詞尾、外來語保留諺文</span>
+  </div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">01</span><span class="ex-label">序言・第 1 段</span><span class="ex-ratio">漢字語 75%</span></div>
+  <div class="ex-body">
+    <div class="orig">조선민주주의인민공화국은 조선인민의 리익을 대표하며 사회주의위업을 위하여 투쟁하는 인민대중중심의 사회주의국가이다.</div>
+    <div class="mixed">朝鮮民主主義人民共和國은 朝鮮人民의 利益을 代表하며 社會主義偉業을 爲하여 鬪爭하는 人民大衆中心의 社會主義國家이다.</div>
+  </div>
+  <div class="ex-zh">朝鮮民主主義人民共和國是代表朝鮮人民利益、為社會主義偉業而鬥爭的以人民大眾為中心的社會主義國家。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">朝鮮民主主義人民共和國</b><span class="nk">조선민주주의인민공화국</span>國號全稱；11 個音節全部可對應漢字</span><span class="exnote"><b class="han">代表하며</b><span class="nk">대표하며</span>漢字詞幹「代表」＋諺文動詞尾「하며」</span><span class="exnote"><b class="han">爲하여</b><span class="nk">위하여</span>「爲」用漢字，하＋여 保留諺文</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">02</span><span class="ex-label">序言・第 2 段</span><span class="ex-ratio">漢字語 77%</span></div>
+  <div class="ex-body">
+    <div class="orig">조선민주주의인민공화국은 위대한 김일성-김정일주의를 국가건설과 활동의 유일한 지도적지침으로 하며 온 사회의 김일성-김정일주의화를 국가건설의 총적방향, 총적목표로 한다.</div>
+    <div class="mixed">朝鮮民主主義人民共和國은 偉大한 金日成-金正日主義를 國家建設과 活動의 唯一한 指導的指針으로 하며 온 社會의 金日成-金正日主義化를 國家建設의 總的方向, 總的目標로 한다.</div>
+  </div>
+  <div class="ex-zh">朝鮮民主主義人民共和國以偉大的金日成—金正日主義作為國家建設和活動的唯一指導指針，並把全社會的金日成—金正日主義化作為國家建設的總方向、總目標。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">金日成-金正日主義</b><span class="nk">김일성-김정일주의</span>人名「金日成」「金正日」＋主義</span><span class="exnote"><b class="han">指導的指針</b><span class="nk">지도적지침</span>五個音節對五個漢字</span><span class="exnote"><b class="han">온 社會</b><span class="nk">온 사회</span>온 係固有語「全部、整個」，保留諺文</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">03</span><span class="ex-label">第 1 條</span><span class="ex-ratio">漢字語 62%</span></div>
+  <div class="ex-body">
+    <div class="orig">우리 나라의 국호는 조선민주주의인민공화국이다.</div>
+    <div class="mixed">우리 나라의 國號는 朝鮮民主主義人民共和國이다.</div>
+  </div>
+  <div class="ex-zh">我國國號為朝鮮民主主義人民共和國。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">國號</b><span class="nk">국호</span>「國號」＝國名</span><span class="exnote"><b class="han">우리 나라</b><span class="nk">우리 나라</span>固有語「我們＋國家」；只用諺文</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">04</span><span class="ex-label">第 2 條</span><span class="ex-ratio">漢字語 58%</span></div>
+  <div class="ex-body">
+    <div class="orig">조선민주주의인민공화국 령역은 북쪽으로 중화인민공화국과 로씨야련방, 남쪽으로 대한민국과 접하고있는 령토와 그에 기초하여 설정된 령해와 령공을 포함한다. 조선민주주의인민공화국은 령역에 대한 그 어떤 침해도 절대로 허용하지 않는다.</div>
+    <div class="mixed">朝鮮民主主義人民共和國 領域은 북쪽으로 中華人民共和國과 로씨야聯邦, 남쪽으로 大韓民國과 접하고있는 領土와 그에 基礎하여 設定된 領海와 領空을 包含한다. 朝鮮民主主義人民共和國은 領域에 對한 그 어떤 侵害도 絶對로 許容하지 않는다.</div>
+  </div>
+  <div class="ex-zh">朝鮮民主主義人民共和國領域，包括北面與中華人民共和國、俄羅斯聯邦接壤，南面與大韓民國接壤的領土，以及以此為基礎設定的領海和領空。朝鮮民主主義人民共和國絕對不容許對其領域的任何侵犯。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">領域・領土・領海・領空</b><span class="nk">령역・령토・령해・령공</span>北韓保留詞首 ㄹ；若按南韓規則會寫成 영역・영토・영해・영공</span><span class="exnote"><b class="han">로씨야聯邦</b><span class="nk">로씨야련방</span>「로씨야」係俄羅斯嘅外來語名稱，保留諺文；「聯邦」用漢字</span><span class="exnote"><b class="han">基礎・設定・包含・侵害・許容</b><span class="nk">기초・설정・포함・침해・허용</span>動詞詞幹用漢字，語尾「한다／하지 않는다」保留諺文</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">05</span><span class="ex-label">第 4 條</span><span class="ex-ratio">漢字語 69%</span></div>
+  <div class="ex-body">
+    <div class="orig">조선민주주의인민공화국의 주권은 로동자, 농민, 군인, 근로인테리를 비롯한 근로인민에게 있다. 근로인민은 자기의 대표기관인 최고인민회의와 지방 각급 인민회의를 통하여 주권을 행사한다.</div>
+    <div class="mixed">朝鮮民主主義人民共和國의 主權은 勞動者, 農民, 軍人, 勤勞인테리를 비롯한 勤勞人民에게 있다. 勤勞人民은 自己의 代表機關인 最高人民會議와 地方 各級 人民會議를 통하여 主權을 行使한다.</div>
+  </div>
+  <div class="ex-zh">朝鮮民主主義人民共和國的主權屬於勞動者、農民、軍人以及包括勤勞知識分子在內的勤勞人民。勤勞人民通過自己的代表機關——最高人民會議和地方各級人民會議行使主權。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">勞動者</b><span class="nk">로동자</span>北韓拼寫 로동；南韓 노동</span><span class="exnote"><b class="han">勤勞인테리</b><span class="nk">근로인테리</span>「인테리」係外來語（知識人階層），保留諺文，唔係漢字語</span><span class="exnote"><b class="han">最高人民會議</b><span class="nk">최고인민회의</span>北韓國家最高權力機關</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">06</span><span class="ex-label">第 9 條</span><span class="ex-ratio">漢字語 71%</span></div>
+  <div class="ex-body">
+    <div class="orig">조선민주주의인민공화국은 조선로동당의 령도밑에 모든 활동을 진행한다.</div>
+    <div class="mixed">朝鮮民主主義人民共和國은 朝鮮勞動黨의 領導밑에 모든 活動을 進行한다.</div>
+  </div>
+  <div class="ex-zh">朝鮮民主主義人民共和國在朝鮮勞動黨的領導下進行一切活動。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">朝鮮勞動黨</b><span class="nk">조선로동당</span>北韓執政黨；南韓寫法 조선노동당</span><span class="exnote"><b class="han">領導밑에</b><span class="nk">령도밑에</span>「領導」用漢字；「밑에」係固有語「下面」</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">07</span><span class="ex-label">第 24 條</span><span class="ex-ratio">漢字語 60%</span></div>
+  <div class="ex-body">
+    <div class="orig">기술혁명은 사회주의경제를 발전시키기 위한 기본고리이며 과학기술력은 국가의 가장 중요한 전략적자원이다. 국가는 모든 경제활동에서 과학기술의 주도적 역할을 높이며 과학기술과 생산을 일체화하고 대중적 기술혁신운동을 힘있게 벌려 경제건설을 다그쳐나간다.</div>
+    <div class="mixed">技術革命은 社會主義經濟를 發展시키기 爲한 基本고리이며 科學技術力은 國家의 가장 重要한 戰略的資源이다. 國家는 모든 經濟活動에서 科學技術의 主導的 役割을 높이며 科學技術과 生産을 一體化하고 大衆的 技術革新運動을 힘있게 벌려 經濟建設을 다그쳐나간다.</div>
+  </div>
+  <div class="ex-zh">技術革命是發展社會主義經濟的基本環節，科學技術力是國家最重要的戰略資源。國家提高科學技術在一切經濟活動中的主導作用，使科學技術與生產一體化，大力開展群眾性技術革新運動，加快經濟建設。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">技術革命</b><span class="nk">기술혁명</span>技術＋革命</span><span class="exnote"><b class="han">基本고리</b><span class="nk">기본고리</span>「基本」用漢字；「고리」（環節）係固有語</span><span class="exnote"><b class="han">힘있게・다그쳐나간다</b><span class="nk">힘있게・다그쳐나간다</span>固有語動詞／副詞，保留諺文</span></div>
+</div>
+<div class="excerpt">
+  <div class="ex-head"><span class="ex-no">08</span><span class="ex-label">第 39 條</span><span class="ex-ratio">漢字語 71%</span></div>
+  <div class="ex-body">
+    <div class="orig">조선민주주의인민공화국은 사회주의근로자들을 위하여 복무하는 참다운 인민적이며 혁명적인 문화를 건설한다. 국가는 사회주의적민족문화건설에서 제국주의의 문화적침투를 배격하며 주체성의 원칙과 력사주의 원칙, 과학성의 원칙에서 민족문화유산을 보호하고 사회주의현실에 맞게 계승발전시킨다.</div>
+    <div class="mixed">朝鮮民主主義人民共和國은 社會主義勤勞者들을 爲하여 服務하는 참다운 人民的이며 革命的인 文化를 建設한다. 國家는 社會主義的民族文化建設에서 帝國主義의 文化的浸透를 排擊하며 主體性의 原則과 歷史主義 原則, 科學性의 原則에서 民族文化遺産을 保護하고 社會主義現實에 맞게 繼承發展시킨다.</div>
+  </div>
+  <div class="ex-zh">朝鮮民主主義人民共和國建設為社會主義勞動者服務的真正人民的、革命的文化。國家在社會主義民族文化的建設中，抵制帝國主義的文化滲透，本著主體性原則、歷史主義原則和科學性原則保護民族文化遺產，並使其適應社會主義現實而繼承發展。</div>
+  <div class="ex-notes"><span class="exnote"><b class="han">帝國主義</b><span class="nk">제국주의</span>帝國＋主義</span><span class="exnote"><b class="han">民族文化遺産</b><span class="nk">민족문화유산</span>六個音節對六個漢字</span><span class="exnote"><b class="han">맞게</b><span class="nk">맞게</span>固有語「合適地」，保留諺文</span></div>
+</div>
+  <p class="muted">原文出處：<a href="https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EB%AF%BC%EC%A3%BC%EC%A3%BC%EC%9D%98%EC%9D%B8%EB%AF%BC%EA%B3%B5%ED%99%94%EA%B5%AD_%EC%82%AC%ED%9A%8C%EC%A3%BC%EC%9D%98%ED%97%8C%EB%B2%95" target="_blank" rel="noopener">韓文維基文庫・조선민주주의인민공화국 사회주의헌법</a>（2026 年修訂版）。本彙編只引用 8 段作學術分析同語文示範，版權屬原作者／原刊方。</p>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sec-kicker">PART IV · 1948</div>
+  <h2><span class="num">肆</span>北韓文本（二）：1948 年《宣傳員手冊》入面仍然用漢字嘅原文<a class="backtop" href="#s4">↑</a></h2>
+  <p>如果 2026 年憲法睇到嘅係「全諺文」，咁 1948 年嘅北韓刊物就係活生生嘅過渡標本。下面三段引自韓文維基文庫《선전원수책》（宣傳員手冊）1948 年第 5、6 號——當時朝鮮民主主義人民共和國仲未正式成立（1948 年 9 月 9 日建國），所以頁面自稱「北朝鮮（북조선）」。</p>
+<div class="oldcard">
+  <div class="oldhead"><span class="oldbadge">1948 · 제5호</span><span>版權頁（1948 年 6 月）</span></div>
+  <div class="oldtext">一九四八年六月一日印刷<br>一九四八年六月五日發行<br>（定價七圓）<br>發行所 北朝鮮勞動黨中央本部宣傳煽動部<br>平壤特別市里門里 八五 番地<br>印刷人 趙容徹<br>印刷所 勞動黨出版社</div>
+  <div class="oldzh">1948年6月1日印刷／1948年6月5日發行／定價七圓／發行所：北朝鮮勞動黨中央本部宣傳煽動部／平壤特別市里門里85番地／印刷人：趙容徹／印刷所：勞動黨出版社。</div>
+  <div class="oldnote">全頁最「漢字密集」嘅位置：機構名、地名、職銜、日期、定價全部用漢字，「番地」亦保留漢字。</div>
+</div>
+<div class="oldcard">
+  <div class="oldhead"><span class="oldbadge">1948 · 제5호</span><span>正文（新義州紡織廠技術革新）</span></div>
+  <div class="oldtext">신의주방직에서는 로동자들의기능과 기술향상에 커다란주의를돌려 기술전습제를 실시함과아울러 공장기술학교를 설치하여 실지수준에마추어 초등과 중등으로나누어 학술을연구시키는한편 이들을 중심으로하여 지금까지방치되었던 조방기（粗紡機）一대를 수리증설하여 일산三○○키로의 실（糸）을 증산하게되었으며</div>
+  <div class="oldzh">新義州紡織廠重視提高職工技能和技術水平，實行技術傳習制，設立工廠技術學校……並把過去一直閒置的粗紡機（粗紡機）一台修理增設，使日產量增加三百公斤紗（糸）。</div>
+  <div class="oldnote">正文用諺文；技術詞「粗紡機」「糸」以括號加註漢字；「一」「三○○」用漢字數字。注意「실（糸）」嘅「실」係固有語「紗線」，漢字「糸」係意義註釋，唔係音讀。</div>
+</div>
+<div class="oldcard">
+  <div class="oldhead"><span class="oldbadge">1948 · 제6호</span><span>正文（1948 年 4 月 29 日）</span></div>
+  <div class="oldtext">一九四八년四월二十九일 북조선인민회의 특별회의는 조선민주주의인민공화국 헌법초안승인에관한 력사적 결정을 채택하였다</div>
+  <div class="oldzh">1948年4月29日，北朝鮮人民會議特別會議通過了關於批准朝鮮民主主義人民共和國憲法草案的歷史性決定。</div>
+  <div class="oldnote">日期用漢字數字，但「년、월、일」同正文仍然係諺文；呢種「漢字數字＋諺文單位」係過渡期常見格式。</div>
+</div>
+  <div class="quote-rule warn" style="border-left-color:var(--gold);background:#f8f0de"><b>觀察：</b>1948 年北部刊物嘅混寫模式同今日南韓「漢字併記」有啲似：<b>正文主要用諺文；漢字集中喺日期／數字／機構名／版權頁，以及技術術語後面嘅括號註釋</b>（例如 <span class="nk">조방기（粗紡機）</span>、<span class="nk">실（糸）</span>）。1949 年北韓正式廢除出版物同官方文本中嘅漢字後，呢種混寫就喺官方層面消失，原本嘅漢字詞全部改以諺文拼寫（例如 <span class="han">勞動黨</span> → <span class="nk">로동당</span>、<span class="han">最高人民會議</span> → <span class="nk">최고인민회의</span>）。</div>
+  <p class="muted">原文出處：<a href="https://ko.wikisource.org/wiki/%EC%84%A0%EC%A0%84%EC%9B%90%EC%88%98%EC%B1%85%2F1948%EB%85%84_%EC%A0%9C5%ED%98%B8" target="_blank" rel="noopener">선전원수책/1948년 제5호</a>、<a href="https://ko.wikisource.org/wiki/%EC%84%A0%EC%A0%84%EC%9B%90%EC%88%98%EC%B1%85%2F1948%EB%85%84_%EC%A0%9C6%ED%98%B8" target="_blank" rel="noopener">선전원수책/1948년 제6호</a>（韓文維基文庫，經掃描 PDF 校對頁轉錄；本彙編略作空格整理，保留原文拼寫同 OCR 可能嘅誤字）。</p>
+
+  <h3>1948 年漢字 → 今日北韓諺文拼寫</h3>
+  <p>將上面嘅 1948 年文本同今日北韓標準拼寫對照，可以睇到廢除漢字之後，詞彙本身冇消失，只係換咗書寫方式：</p>
+  <div class="tablewrap"><table class="tbl">
+    <tr><th>1948 年原文漢字</th><th>今日北韓拼寫</th><th>備註</th></tr>
+<tr><td class="han">北朝鮮</td><td class="nk">북조선</td><td>當時（1948）北部臨時政權用語；1948 年 9 月建國後國號為朝鮮民主主義人民共和國</td></tr><tr><td class="han">勞動黨</td><td class="nk">로동당</td><td>朝鮮勞動黨</td></tr><tr><td class="han">中央本部</td><td class="nk">중앙본부</td><td>中央本部</td></tr><tr><td class="han">宣傳煽動部</td><td class="nk">선전선동부</td><td>宣傳煽動部</td></tr><tr><td class="han">平壤</td><td class="nk">평양</td><td>平壤</td></tr><tr><td class="han">特別市</td><td class="nk">특별시</td><td>特別市</td></tr><tr><td class="han">里門里</td><td class="nk">리문리</td><td>里門里（平壤地名）</td></tr><tr><td class="han">番地</td><td class="nk">번지</td><td>門牌號</td></tr><tr><td class="han">印刷人</td><td class="nk">인쇄인</td><td>印刷人</td></tr><tr><td class="han">趙容徹</td><td class="nk">조용철</td><td>印刷人姓名</td></tr><tr><td class="han">發行</td><td class="nk">발행</td><td>發行</td></tr><tr><td class="han">定價</td><td class="nk">정가</td><td>定價</td></tr><tr><td class="han">粗紡機</td><td class="nk">조방기</td><td>粗紡機</td></tr><tr><td class="han">糸</td><td class="nk">실（固有語）</td><td>1948 年原文作「실（糸）」，漢字係意義註釋</td></tr>
+  </table></div>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sec-kicker">PART V · COMPILATION</div>
+  <h2><span class="num">伍</span>詞彙彙編：98 條北韓詞彙・漢字還原・南北對照<a class="backtop" href="#s5">↑</a></h2>
+  <p>下表按主題整理常見北韓詞彙同對應漢字；「南韓」一欄顯示今日南韓標準拼寫，方便睇出頭音法則同用詞差異。可以用分類掣或者搜尋框篩選（支援諺文、漢字、中文）。</p>
+  <div class="vfilters" id="vfilters">
+    <button type="button" class="vf on" data-f="all">全部（98）</button>
+    <button type="button" class="vf" data-f="sound">頭音法則（26）</button>
+    <button type="button" class="vf" data-f="politics">政治社會（36）</button>
+    <button type="button" class="vf" data-f="life">生活文化（28）</button>
+    <button type="button" class="vf" data-f="native">固有語／外來語（8）</button>
+  </div>
+  <input id="vsearch" type="search" placeholder="搜尋：로동、勞動、旅行、學校、固有語…" autocomplete="off">
+  <div class="vlist">
+    <table class="tbl">
+      <thead><tr><th>北韓（文化語）</th><th>南韓</th><th>漢字</th><th>中文意思／備註</th></tr></thead>
+      <tbody id="vbody">
+<tr data-cat="sound"><td class="nk">로동</td><td>노동</td><td class="han">勞動</td><td>勞動</td></tr>
+<tr data-cat="sound"><td class="nk">로동자</td><td>노동자</td><td class="han">勞動者</td><td>勞動者</td></tr>
+<tr data-cat="sound"><td class="nk">로동당</td><td>노동당</td><td class="han">勞動黨</td><td>勞動黨</td></tr>
+<tr data-cat="sound"><td class="nk">로동신문</td><td>노동신문</td><td class="han">勞動新聞</td><td>勞動新聞</td></tr>
+<tr data-cat="sound"><td class="nk">령도</td><td>영도</td><td class="han">領導</td><td>領導</td></tr>
+<tr data-cat="sound"><td class="nk">령도자</td><td>영도자</td><td class="han">領導者</td><td>領導者</td></tr>
+<tr data-cat="sound"><td class="nk">령역</td><td>영역</td><td class="han">領域</td><td>領域</td></tr>
+<tr data-cat="sound"><td class="nk">령토</td><td>영토</td><td class="han">領土</td><td>領土</td></tr>
+<tr data-cat="sound"><td class="nk">령해</td><td>영해</td><td class="han">領海</td><td>領海</td></tr>
+<tr data-cat="sound"><td class="nk">령공</td><td>영공</td><td class="han">領空</td><td>領空</td></tr>
+<tr data-cat="sound"><td class="nk">려행</td><td>여행</td><td class="han">旅行</td><td>旅行</td></tr>
+<tr data-cat="sound"><td class="nk">려객</td><td>여객</td><td class="han">旅客</td><td>旅客</td></tr>
+<tr data-cat="sound"><td class="nk">력사</td><td>역사</td><td class="han">歷史</td><td>歷史</td></tr>
+<tr data-cat="sound"><td class="nk">력사적</td><td>역사적</td><td class="han">歷史的</td><td>歷史的</td></tr>
+<tr data-cat="sound"><td class="nk">력량</td><td>역량</td><td class="han">力量</td><td>力量</td></tr>
+<tr data-cat="sound"><td class="nk">련습</td><td>연습</td><td class="han">練習</td><td>練習</td></tr>
+<tr data-cat="sound"><td class="nk">련락</td><td>연락</td><td class="han">連絡</td><td>聯絡</td></tr>
+<tr data-cat="sound"><td class="nk">련합</td><td>연합</td><td class="han">聯合</td><td>聯合</td></tr>
+<tr data-cat="sound"><td class="nk">련방</td><td>연방</td><td class="han">聯邦</td><td>聯邦</td></tr>
+<tr data-cat="sound"><td class="nk">량심</td><td>양심</td><td class="han">良心</td><td>良心</td></tr>
+<tr data-cat="sound"><td class="nk">락원</td><td>낙원</td><td class="han">樂園</td><td>樂園</td></tr>
+<tr data-cat="sound"><td class="nk">래일</td><td>내일</td><td class="han">來日</td><td>明天</td></tr>
+<tr data-cat="sound"><td class="nk">로인</td><td>노인</td><td class="han">老人</td><td>老人</td></tr>
+<tr data-cat="sound"><td class="nk">리유</td><td>이유</td><td class="han">理由</td><td>理由</td></tr>
+<tr data-cat="sound"><td class="nk">녀자</td><td>여자</td><td class="han">女子</td><td>女子</td></tr>
+<tr data-cat="sound"><td class="nk">랭면</td><td>냉면</td><td class="han">冷麵</td><td>冷麵</td></tr>
+<tr data-cat="politics"><td class="nk">주체사상</td><td>주체사상</td><td class="han">主體思想</td><td>主體思想</td></tr>
+<tr data-cat="politics"><td class="nk">선군정치</td><td>선군정치</td><td class="han">先軍政治</td><td>先軍政治</td></tr>
+<tr data-cat="politics"><td class="nk">수령</td><td>수령</td><td class="han">首領</td><td>首領</td></tr>
+<tr data-cat="politics"><td class="nk">지도자</td><td>지도자</td><td class="han">指導者</td><td>指導者</td></tr>
+<tr data-cat="politics"><td class="nk">혁명</td><td>혁명</td><td class="han">革命</td><td>革命</td></tr>
+<tr data-cat="politics"><td class="nk">조선로동당</td><td>조선노동당</td><td class="han">朝鮮勞動黨</td><td>朝鮮勞動黨</td></tr>
+<tr data-cat="politics"><td class="nk">최고인민회의</td><td>최고인민회의</td><td class="han">最高人民會議</td><td>最高人民會議</td></tr>
+<tr data-cat="politics"><td class="nk">인민대중</td><td>인민대중</td><td class="han">人民大衆</td><td>人民大衆</td></tr>
+<tr data-cat="politics"><td class="nk">근로인민</td><td>근로인민</td><td class="han">勤勞人民</td><td>勤勞人民</td></tr>
+<tr data-cat="politics"><td class="nk">근로자</td><td>근로자</td><td class="han">勤勞者</td><td>勞動者</td></tr>
+<tr data-cat="politics"><td class="nk">문화어</td><td>문화어</td><td class="han">文化語</td><td>北韓標準語</td></tr>
+<tr data-cat="politics"><td class="nk">조선어</td><td>조선어</td><td class="han">朝鮮語</td><td>朝鮮語</td></tr>
+<tr data-cat="politics"><td class="nk">민족</td><td>민족</td><td class="han">民族</td><td>民族</td></tr>
+<tr data-cat="politics"><td class="nk">조국</td><td>조국</td><td class="han">祖國</td><td>祖國</td></tr>
+<tr data-cat="politics"><td class="nk">통일</td><td>통일</td><td class="han">統一</td><td>統一</td></tr>
+<tr data-cat="politics"><td class="nk">평화</td><td>평화</td><td class="han">平和</td><td>和平</td></tr>
+<tr data-cat="politics"><td class="nk">자주</td><td>자주</td><td class="han">自主</td><td>自主</td></tr>
+<tr data-cat="politics"><td class="nk">자립</td><td>자립</td><td class="han">自立</td><td>自立</td></tr>
+<tr data-cat="politics"><td class="nk">자위</td><td>자위</td><td class="han">自衛</td><td>自衛</td></tr>
+<tr data-cat="politics"><td class="nk">사회주의</td><td>사회주의</td><td class="han">社會主義</td><td>社會主義</td></tr>
+<tr data-cat="politics"><td class="nk">공산주의</td><td>공산주의</td><td class="han">共産主義</td><td>共產主義</td></tr>
+<tr data-cat="politics"><td class="nk">제국주의</td><td>제국주의</td><td class="han">帝國主義</td><td>帝國主義</td></tr>
+<tr data-cat="politics"><td class="nk">침략</td><td>침략</td><td class="han">侵略</td><td>侵略</td></tr>
+<tr data-cat="politics"><td class="nk">전쟁</td><td>전쟁</td><td class="han">戰爭</td><td>戰爭</td></tr>
+<tr data-cat="politics"><td class="nk">인민군</td><td>인민군</td><td class="han">人民軍</td><td>人民軍</td></tr>
+<tr data-cat="politics"><td class="nk">공화국</td><td>공화국</td><td class="han">共和國</td><td>共和國</td></tr>
+<tr data-cat="politics"><td class="nk">헌법</td><td>헌법</td><td class="han">憲法</td><td>憲法</td></tr>
+<tr data-cat="politics"><td class="nk">주권</td><td>주권</td><td class="han">主權</td><td>主權</td></tr>
+<tr data-cat="politics"><td class="nk">선거</td><td>선거</td><td class="han">選擧</td><td>選舉</td></tr>
+<tr data-cat="politics"><td class="nk">대표</td><td>대표</td><td class="han">代表</td><td>代表</td></tr>
+<tr data-cat="politics"><td class="nk">기관</td><td>기관</td><td class="han">機關</td><td>機關</td></tr>
+<tr data-cat="politics"><td class="nk">내각</td><td>내각</td><td class="han">內閣</td><td>內閣</td></tr>
+<tr data-cat="politics"><td class="nk">도</td><td>도</td><td class="han">道</td><td>道（一級地方行政區）</td></tr>
+<tr data-cat="politics"><td class="nk">군</td><td>군</td><td class="han">郡</td><td>郡</td></tr>
+<tr data-cat="politics"><td class="nk">리</td><td>리</td><td class="han">里</td><td>里</td></tr>
+<tr data-cat="politics"><td class="nk">구역</td><td>구역</td><td class="han">區域</td><td>區域</td></tr>
+<tr data-cat="life"><td class="nk">국가</td><td>국가</td><td class="han">國家</td><td>國家</td></tr>
+<tr data-cat="life"><td class="nk">사회</td><td>사회</td><td class="han">社會</td><td>社會</td></tr>
+<tr data-cat="life"><td class="nk">개인</td><td>개인</td><td class="han">個人</td><td>個人</td></tr>
+<tr data-cat="life"><td class="nk">가정</td><td>가정</td><td class="han">家庭</td><td>家庭</td></tr>
+<tr data-cat="life"><td class="nk">학교</td><td>학교</td><td class="han">學校</td><td>學校</td></tr>
+<tr data-cat="life"><td class="nk">학생</td><td>학생</td><td class="han">學生</td><td>學生</td></tr>
+<tr data-cat="life"><td class="nk">교원</td><td>교원</td><td class="han">敎員</td><td>教師（北韓常用）</td></tr>
+<tr data-cat="life"><td class="nk">대학</td><td>대학</td><td class="han">大學</td><td>大學</td></tr>
+<tr data-cat="life"><td class="nk">병원</td><td>병원</td><td class="han">病院</td><td>醫院</td></tr>
+<tr data-cat="life"><td class="nk">은행</td><td>은행</td><td class="han">銀行</td><td>銀行</td></tr>
+<tr data-cat="life"><td class="nk">철도</td><td>철도</td><td class="han">鐵道</td><td>鐵路</td></tr>
+<tr data-cat="life"><td class="nk">자동차</td><td>자동차</td><td class="han">自動車</td><td>汽車</td></tr>
+<tr data-cat="life"><td class="nk">기차</td><td>기차</td><td class="han">汽車</td><td>火車</td></tr>
+<tr data-cat="life"><td class="nk">비행기</td><td>비행기</td><td class="han">飛行機</td><td>飛機</td></tr>
+<tr data-cat="life"><td class="nk">전화</td><td>전화</td><td class="han">電話</td><td>電話</td></tr>
+<tr data-cat="life"><td class="nk">신문</td><td>신문</td><td class="han">新聞</td><td>報紙</td></tr>
+<tr data-cat="life"><td class="nk">기자</td><td>기자</td><td class="han">記者</td><td>記者</td></tr>
+<tr data-cat="life"><td class="nk">방송</td><td>방송</td><td class="han">放送</td><td>廣播</td></tr>
+<tr data-cat="life"><td class="nk">도서관</td><td>도서관</td><td class="han">圖書館</td><td>圖書館</td></tr>
+<tr data-cat="life"><td class="nk">박물관</td><td>박물관</td><td class="han">博物館</td><td>博物館</td></tr>
+<tr data-cat="life"><td class="nk">시장</td><td>시장</td><td class="han">市場</td><td>市場（同音：市長）</td></tr>
+<tr data-cat="life"><td class="nk">식당</td><td>식당</td><td class="han">食堂</td><td>食堂、餐廳</td></tr>
+<tr data-cat="life"><td class="nk">공원</td><td>공원</td><td class="han">公園</td><td>公園</td></tr>
+<tr data-cat="life"><td class="nk">경제</td><td>경제</td><td class="han">經濟</td><td>經濟</td></tr>
+<tr data-cat="life"><td class="nk">기술</td><td>기술</td><td class="han">技術</td><td>技術</td></tr>
+<tr data-cat="life"><td class="nk">과학</td><td>과학</td><td class="han">科學</td><td>科學</td></tr>
+<tr data-cat="life"><td class="nk">문화</td><td>문화</td><td class="han">文化</td><td>文化</td></tr>
+<tr data-cat="life"><td class="nk">교육</td><td>교육</td><td class="han">敎育</td><td>教育</td></tr>
+<tr data-cat="native"><td class="nk">우리</td><td>우리</td><td class="han">—</td><td>我們（固有語）</td></tr>
+<tr data-cat="native"><td class="nk">나라</td><td>나라</td><td class="han">—</td><td>國家、國（固有語）</td></tr>
+<tr data-cat="native"><td class="nk">온</td><td>온</td><td class="han">—</td><td>全部、整個（固有語）</td></tr>
+<tr data-cat="native"><td class="nk">사람</td><td>사람</td><td class="han">—</td><td>人（固有語）</td></tr>
+<tr data-cat="native"><td class="nk">인테리</td><td>인테리</td><td class="han">—</td><td>知識人階層（外來語，保留諺文）</td></tr>
+<tr data-cat="native"><td class="nk">로씨야</td><td>로씨야</td><td class="han">—</td><td>俄羅斯（外來語，保留諺文）</td></tr>
+<tr data-cat="native"><td class="nk">강냉이</td><td>강냉이</td><td class="han">—</td><td>玉米（固有語；南韓 옥수수）</td></tr>
+<tr data-cat="native"><td class="nk">김치</td><td>김치</td><td class="han">—</td><td>泡菜（固有語，唔寫成漢字「泡菜」）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="vcount" id="vcount"></div>
+  <div class="quote-rule">留意幾組：<span class="nk">로동</span>（<span class="han">勞動</span>）／<span class="nk">령도</span>（<span class="han">領導</span>）／<span class="nk">력사</span>（<span class="han">歷史</span>）係頭音法則差異；<span class="nk">인테리</span>、<span class="nk">로씨야</span>、<span class="nk">강냉이</span>、<span class="nk">김치</span> 就冇漢字對應，混寫時應該保留諺文。呢個就係「漢諺混寫」同「全漢字化」嘅分界。</div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sec-kicker">PART VI · NUMBERS</div>
+  <h2><span class="num">陸</span>統計分析：抽象嘅「漢字語」佔咗幾多？<a class="backtop" href="#s6">↑</a></h2>
+  <p>用上面 8 段憲法選段做樣本（593 個諺文音節），將本彙編轉寫時改成漢字嘅音節數一除，就得到「可還原漢字語音節比例」。呢個數字可以粗略有幾多詞彙係漢字語，其餘就係固有語、助詞、詞尾、外來語。</p>
+  <div class="stats">
+    <div class="stat"><b>67.3%</b><span>漢字語音節比例（8 段憲法）</span></div>
+    <div class="stat"><b>593</b><span>選段諺文音節總數</span></div>
+    <div class="stat"><b>399</b><span>可對應漢字音節</span></div>
+    <div class="stat"><b>132</b><span>用到嘅不同漢字</span></div>
+    <div class="stat"><b>33.2%</b><span>1948 年引文實際漢字字符比例</span></div>
+    <div class="stat"><b>98</b><span>詞彙彙編條目</span></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>各段漢字語比例</h3>
+<div class="bar-row"><span class="bar-lab">序言 1 段</span><span class="bar-track"><i class="bar-fill" style="width:75.5%"></i></span><span class="bar-val">75% <em>40/53</em></span></div><div class="bar-row"><span class="bar-lab">序言 2 段</span><span class="bar-track"><i class="bar-fill" style="width:77.0%"></i></span><span class="bar-val">77% <em>57/74</em></span></div><div class="bar-row"><span class="bar-lab">第 1條</span><span class="bar-track"><i class="bar-fill" style="width:61.9%"></i></span><span class="bar-val">62% <em>13/21</em></span></div><div class="bar-row"><span class="bar-lab">第 2條</span><span class="bar-track"><i class="bar-fill" style="width:58.0%"></i></span><span class="bar-val">58% <em>58/100</em></span></div><div class="bar-row"><span class="bar-lab">第 4條</span><span class="bar-track"><i class="bar-fill" style="width:69.2%"></i></span><span class="bar-val">69% <em>54/78</em></span></div><div class="bar-row"><span class="bar-lab">第 9條</span><span class="bar-track"><i class="bar-fill" style="width:71.0%"></i></span><span class="bar-val">71% <em>22/31</em></span></div><div class="bar-row"><span class="bar-lab">第 24條</span><span class="bar-track"><i class="bar-fill" style="width:60.0%"></i></span><span class="bar-val">60% <em>66/110</em></span></div><div class="bar-row"><span class="bar-lab">第 39條</span><span class="bar-track"><i class="bar-fill" style="width:70.6%"></i></span><span class="bar-val">71% <em>89/126</em></span></div>
+    </div>
+    <div>
+      <h3>最常見漢字（按出現次數）</h3>
+      <div class="hchips"><span class="hchip"><b class="han">主</b><i style="width:100%"></i><em>30</em></span><span class="hchip"><b class="han">民</b><i style="width:93%"></i><em>28</em></span><span class="hchip"><b class="han">義</b><i style="width:60%"></i><em>18</em></span><span class="hchip"><b class="han">國</b><i style="width:60%"></i><em>18</em></span><span class="hchip"><b class="han">人</b><i style="width:57%"></i><em>17</em></span><span class="hchip"><b class="han">朝</b><i style="width:33%"></i><em>10</em></span><span class="hchip"><b class="han">鮮</b><i style="width:33%"></i><em>10</em></span><span class="hchip"><b class="han">的</b><i style="width:33%"></i><em>10</em></span><span class="hchip"><b class="han">共</b><i style="width:30%"></i><em>9</em></span><span class="hchip"><b class="han">和</b><i style="width:30%"></i><em>9</em></span><span class="hchip"><b class="han">會</b><i style="width:30%"></i><em>9</em></span><span class="hchip"><b class="han">社</b><i style="width:23%"></i><em>7</em></span><span class="hchip"><b class="han">家</b><i style="width:20%"></i><em>6</em></span><span class="hchip"><b class="han">設</b><i style="width:20%"></i><em>6</em></span><span class="hchip"><b class="han">動</b><i style="width:20%"></i><em>6</em></span><span class="hchip"><b class="han">化</b><i style="width:20%"></i><em>6</em></span><span class="hchip"><b class="han">領</b><i style="width:20%"></i><em>6</em></span><span class="hchip"><b class="han">勞</b><i style="width:20%"></i><em>6</em></span><span class="hchip"><b class="han">建</b><i style="width:17%"></i><em>5</em></span><span class="hchip"><b class="han">技</b><i style="width:17%"></i><em>5</em></span><span class="hchip"><b class="han">術</b><i style="width:17%"></i><em>5</em></span><span class="hchip"><b class="han">大</b><i style="width:13%"></i><em>4</em></span><span class="hchip"><b class="han">金</b><i style="width:13%"></i><em>4</em></span><span class="hchip"><b class="han">日</b><i style="width:13%"></i><em>4</em></span></div>
+    </div>
+  </div>
+  <h3>高頻漢字詞</h3>
+<div class="bar-row"><span class="bar-lab"><span class="han">人民</span></span><span class="bar-track"><i class="bar-fill" style="width:100.0%"></i></span><span class="bar-val">16</span></div><div class="bar-row"><span class="bar-lab"><span class="han">朝鮮</span></span><span class="bar-track"><i class="bar-fill" style="width:62.5%"></i></span><span class="bar-val">10</span></div><div class="bar-row"><span class="bar-lab"><span class="han">共和國</span></span><span class="bar-track"><i class="bar-fill" style="width:56.3%"></i></span><span class="bar-val">9</span></div><div class="bar-row"><span class="bar-lab"><span class="han">民主</span></span><span class="bar-track"><i class="bar-fill" style="width:50.0%"></i></span><span class="bar-val">8</span></div><div class="bar-row"><span class="bar-lab"><span class="han">社會主義</span></span><span class="bar-track"><i class="bar-fill" style="width:37.5%"></i></span><span class="bar-val">6</span></div><div class="bar-row"><span class="bar-lab"><span class="han">國家</span></span><span class="bar-track"><i class="bar-fill" style="width:37.5%"></i></span><span class="bar-val">6</span></div><div class="bar-row"><span class="bar-lab"><span class="han">建設</span></span><span class="bar-track"><i class="bar-fill" style="width:31.3%"></i></span><span class="bar-val">5</span></div><div class="bar-row"><span class="bar-lab"><span class="han">技術</span></span><span class="bar-track"><i class="bar-fill" style="width:31.3%"></i></span><span class="bar-val">5</span></div><div class="bar-row"><span class="bar-lab"><span class="han">文化</span></span><span class="bar-track"><i class="bar-fill" style="width:25.0%"></i></span><span class="bar-val">4</span></div><div class="bar-row"><span class="bar-lab"><span class="han">科學</span></span><span class="bar-track"><i class="bar-fill" style="width:25.0%"></i></span><span class="bar-val">4</span></div><div class="bar-row"><span class="bar-lab"><span class="han">勤勞</span></span><span class="bar-track"><i class="bar-fill" style="width:25.0%"></i></span><span class="bar-val">4</span></div><div class="bar-row"><span class="bar-lab"><span class="han">活動</span></span><span class="bar-track"><i class="bar-fill" style="width:18.8%"></i></span><span class="bar-val">3</span></div><div class="bar-row"><span class="bar-lab"><span class="han">經濟</span></span><span class="bar-track"><i class="bar-fill" style="width:18.8%"></i></span><span class="bar-val">3</span></div><div class="bar-row"><span class="bar-lab"><span class="han">領域</span></span><span class="bar-track"><i class="bar-fill" style="width:12.5%"></i></span><span class="bar-val">2</span></div><div class="bar-row"><span class="bar-lab"><span class="han">革命</span></span><span class="bar-track"><i class="bar-fill" style="width:12.5%"></i></span><span class="bar-val">2</span></div><div class="bar-row"><span class="bar-lab"><span class="han">勞動</span></span><span class="bar-track"><i class="bar-fill" style="width:12.5%"></i></span><span class="bar-val">2</span></div>
+  <div class="quote-rule"><b>解讀：</b>8 段憲法選段入面大約有 <b>67%</b> 音節可以還原成漢字——即係話，就算北韓官方文本一個漢字都唔寫，佢嘅詞彙底層仍然以漢字語為主，公民、法律、政治、經濟、文化等概念幾乎全部係漢字詞。相反，1948 年引文入面真正出現嘅漢字字符只佔約 33%，主要係數字同專名；到 2026 年變成 0%（官方文本層面），但「可還原漢字語」比例反而非常之高。呢個對比正好說明：<b>廢除漢字係文字政策嘅改變，唔係詞彙嘅消失。</b></div>
+  <p class="muted">統計方法：只計算 8 段選段正文（唔計標題、註釋、中文語譯）；「漢字語音節比例」＝本彙編轉寫中嘅漢字字符數 ÷ 原文明文諺文音節數（不包括空格、標點）。同一詞幹可能有唔同切分，數字只作量級參考。1948 年比例＝三則引文入面漢字字符數 ÷ 引文內諺文＋漢字總數。</p>
+</section>
+
+<section class="sec" id="s7">
+  <div class="sec-kicker">PART VII · PAPERS · 2026-12-19 新增</div>
+  <h2><span class="num">柒</span>技術論文實測：南北韓理工論文入面有幾多漢字詞？<a class="backtop" href="#s7">↑</a></h2>
+  <p>為咗唔止停留喺憲法同詞彙表，本次新增 <b>9 份南北韓理工文本</b>：北韓 <b>5 期</b>《김일성종합대학학보》（金日成綜合大學學報，주체108／2019 年第 65 卷第 4 號，物理、化學、資訊科學、生命科學、數學各一期，每期收多篇論文），南韓 <b>4 篇</b>單篇論文（結構工程、材料／電化學、機械／熱工、電腦科學／機器學習）。全部由 PDF 原文抽取文字；只計韓文語節，英文摘要、數字同公式唔計，並已移除頁眉頁腳等重複行。</p>
+  <div class="stats">
+    <div class="stat"><b>56.9%</b><span>北韓理工文本・漢字語語節比例</span></div>
+    <div class="stat"><b>67.7%</b><span>南韓理工文本・漢字語語節比例</span></div>
+    <div class="stat"><b>+10.8 pp</b><span>南韓較北韓高（百分點）</span></div>
+    <div class="stat"><b>37.1%</b><span>北韓・漢字語詞幹音節比例</span></div>
+    <div class="stat"><b>44.6%</b><span>南韓・漢字語詞幹音節比例</span></div>
+    <div class="stat"><b>9</b><span>樣本數（北韓 5 期／南韓 4 篇）</span></div>
+  </div>
+  <div class="tablewrap"><table class="tbl">
+    <tr><th>地區</th><th>領域</th><th>論文／期刊</th><th class="r">諺文音節</th><th class="r">分析語節</th><th class="r">漢字語語節</th><th class="r">詞幹音節</th><th class="r">實際漢字字元</th></tr>
+<tr>
+    <td><span class="reg reg-dprk">北韓</span></td>
+    <td>物理學</td>
+    <td><b>김일성종합대학학보・물리학</b><br><span class="mut">김일성종합대학학보 (Journal of Kim Il Sung University), 제65권 제4호 · 2019（주체108）</span></td>
+    <td class="r">59,190</td>
+    <td class="r">12,439</td>
+    <td class="r"><b>55.8%</b></td>
+    <td class="r">36.8%</td>
+    <td class="r">44</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-dprk">北韓</span></td>
+    <td>化學</td>
+    <td><b>김일성종합대학학보・화학</b><br><span class="mut">김일성종합대학학보 (Journal of Kim Il Sung University), 제65권 제4호 · 2019（주체108）</span></td>
+    <td class="r">63,298</td>
+    <td class="r">13,230</td>
+    <td class="r"><b>58.0%</b></td>
+    <td class="r">37.9%</td>
+    <td class="r">301</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-dprk">北韓</span></td>
+    <td>資訊科學</td>
+    <td><b>김일성종합대학학보・정보과학</b><br><span class="mut">김일성종합대학학보 (Journal of Kim Il Sung University), 제65권 제4호 · 2019（주체108）</span></td>
+    <td class="r">50,198</td>
+    <td class="r">11,147</td>
+    <td class="r"><b>61.8%</b></td>
+    <td class="r">39.8%</td>
+    <td class="r">54</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-dprk">北韓</span></td>
+    <td>生命科學</td>
+    <td><b>김일성종합대학학보・생명과학</b><br><span class="mut">김일성종합대학학보 (Journal of Kim Il Sung University), 제65권 제4호 · 2019（주체108）</span></td>
+    <td class="r">65,045</td>
+    <td class="r">14,485</td>
+    <td class="r"><b>54.6%</b></td>
+    <td class="r">36.6%</td>
+    <td class="r">65</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-dprk">北韓</span></td>
+    <td>數學</td>
+    <td><b>김일성종합대학학보・수학</b><br><span class="mut">김일성종합대학학보 (Journal of Kim Il Sung University), 제65권 제4호 · 2019（주체108）</span></td>
+    <td class="r">55,508</td>
+    <td class="r">11,804</td>
+    <td class="r"><b>55.0%</b></td>
+    <td class="r">34.7%</td>
+    <td class="r">16</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-rok">南韓</span></td>
+    <td>結構工程</td>
+    <td><b>교체 가능한 강재 브레이스 시스템으로 보강한 철근 콘크리트 보-기둥 구조물의 내진성능에 관한 실험적 연구</b><br><span class="mut">한국공간구조학회지, 2024 · 2024</span></td>
+    <td class="r">6,005</td>
+    <td class="r">1,522</td>
+    <td class="r"><b>68.1%</b></td>
+    <td class="r">46.0%</td>
+    <td class="r">0</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-rok">南韓</span></td>
+    <td>材料／電化學</td>
+    <td><b>극성 변환 전압을 이용한 전기화학 박리 그래핀의 품질 개선</b><br><span class="mut">Composites Research, 37(6), 499–505 · 2024</span></td>
+    <td class="r">5,628</td>
+    <td class="r">1,607</td>
+    <td class="r"><b>67.9%</b></td>
+    <td class="r">44.3%</td>
+    <td class="r">0</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-rok">南韓</span></td>
+    <td>機械／熱工</td>
+    <td><b>극저온 냉동기를 이용한 열전도도 측정 시스템 개발</b><br><span class="mut">대한기계학회논문집 B, 35(1), 93–100 · 2011</span></td>
+    <td class="r">4,499</td>
+    <td class="r">1,171</td>
+    <td class="r"><b>72.0%</b></td>
+    <td class="r">49.3%</td>
+    <td class="r">0</td>
+  </tr>
+<tr>
+    <td><span class="reg reg-rok">南韓</span></td>
+    <td>電腦科學／機器學習</td>
+    <td><b>기계학습 응용 및 학습 알고리즘 성능 개선방안 사례연구</b><br><span class="mut">Journal of Digital Convergence, 14(2), 245– · 2016</span></td>
+    <td class="r">13,441</td>
+    <td class="r">3,661</td>
+    <td class="r"><b>66.1%</b></td>
+    <td class="r">42.6%</td>
+    <td class="r">0</td>
+  </tr>
+  </table></div>
+  <p class="muted">「漢字語語節比例」＝去除助詞／語尾後對應到「한자어」詞典嘅 2 音節以上語節 ÷ 全部可分析語節（已扣純助詞、語尾、輕動詞）。「詞幹音節比例」＝已辨識漢字語詞幹音節 ÷ 全部諺文音節。兩項都係保守估算：詞典查唔到嘅專有複合詞會當非漢字語。北韓 5 期學報合共只有 480 個實際漢字字元（全部出自中文／日文參考文獻，韓文正文 0 個），南韓 4 篇論文 0 個。</p>
+
+  <h3>每份樣本嘅漢字語語節比例</h3>
+<div class="bar-row"><span class="bar-lab">北韓・物理學</span><span class="bar-track"><i class="bar-fill" style="width:55.8%;background:#a8321f"></i></span><span class="bar-val"><b>55.8%</b> <em>12,439 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">北韓・化學</span><span class="bar-track"><i class="bar-fill" style="width:58.0%;background:#a8321f"></i></span><span class="bar-val"><b>58.0%</b> <em>13,230 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">北韓・資訊科學</span><span class="bar-track"><i class="bar-fill" style="width:61.8%;background:#a8321f"></i></span><span class="bar-val"><b>61.8%</b> <em>11,147 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">北韓・生命科學</span><span class="bar-track"><i class="bar-fill" style="width:54.6%;background:#a8321f"></i></span><span class="bar-val"><b>54.6%</b> <em>14,485 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">北韓・數學</span><span class="bar-track"><i class="bar-fill" style="width:55.0%;background:#a8321f"></i></span><span class="bar-val"><b>55.0%</b> <em>11,804 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">南韓・結構工程</span><span class="bar-track"><i class="bar-fill" style="width:68.1%;background:#1f3a5f"></i></span><span class="bar-val"><b>68.1%</b> <em>1,522 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">南韓・材料／電化學</span><span class="bar-track"><i class="bar-fill" style="width:67.9%;background:#1f3a5f"></i></span><span class="bar-val"><b>67.9%</b> <em>1,607 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">南韓・機械／熱工</span><span class="bar-track"><i class="bar-fill" style="width:72.0%;background:#1f3a5f"></i></span><span class="bar-val"><b>72.0%</b> <em>1,171 語節</em></span></div>
+<div class="bar-row"><span class="bar-lab">南韓・電腦科學／機器學習</span><span class="bar-track"><i class="bar-fill" style="width:66.1%;background:#1f3a5f"></i></span><span class="bar-val"><b>66.1%</b> <em>3,661 語節</em></span></div>
+
+  <div class="grid2">
+    <div class="box"><b class="t">北韓理工文本・高頻漢字語（Top 18）</b><div class="pwords"><span class="pword"><b class="han">利用</b><span class="nk">리용</span><em>724</em></span><span class="pword"><b class="han">方法</b><span class="nk">방법</span><em>466</em></span><span class="pword"><b class="han">影響</b><span class="nk">영향</span><em>351</em></span><span class="pword"><b class="han">硏究</b><span class="nk">연구</span><em>292</em></span><span class="pword"><span class="nk">경우</span><em>287</em></span><span class="pword"><b class="han">進行</b><span class="nk">진행</span><em>231</em></span><span class="pword"><b class="han">結果</b><span class="nk">결과</span><em>178</em></span><span class="pword"><b class="han">先行硏究</b><span class="nk">선행연구</span><em>176</em></span><span class="pword"><span class="nk">결정</span><em>162</em></span><span class="pword"><b class="han">基礎</b><span class="nk">기초</span><em>162</em></span><span class="pword"><b class="han">各各</b><span class="nk">각각</span><em>155</em></span><span class="pword"><b class="han">論文</b><span class="nk">론문</span><em>151</em></span><span class="pword"><b class="han">計算</b><span class="nk">계산</span><em>135</em></span><span class="pword"><span class="nk">개의</span><em>135</em></span><span class="pword"><b class="han">定義</b><span class="nk">정의</span><em>133</em></span><span class="pword"><b class="han">提起</b><span class="nk">제기</span><em>126</em></span><span class="pword"><b class="han">溫度</b><span class="nk">온도</span><em>122</em></span><span class="pword"><b class="han">合成</b><span class="nk">합성</span><em>122</em></span></div></div>
+    <div class="box"><b class="t">南韓理工文本・高頻漢字語（Top 18）</b><div class="pwords"><span class="pword"><b class="han">機械學習</b><span class="nk">기계학습</span><em>97</em></span><span class="pword"><b class="han">適用</b><span class="nk">적용</span><em>74</em></span><span class="pword"><b class="han">使用</b><span class="nk">사용</span><em>74</em></span><span class="pword"><b class="han">學習</b><span class="nk">학습</span><em>69</em></span><span class="pword"><b class="han">試驗體</b><span class="nk">시험체</span><em>64</em></span><span class="pword"><b class="han">測定</b><span class="nk">측정</span><em>63</em></span><span class="pword"><b class="han">硏究</b><span class="nk">연구</span><em>56</em></span><span class="pword"><b class="han">性能</b><span class="nk">성능</span><em>56</em></span><span class="pword"><b class="han">發生</b><span class="nk">발생</span><em>52</em></span><span class="pword"><b class="han">實驗</b><span class="nk">실험</span><em>52</em></span><span class="pword"><b class="han">分析</b><span class="nk">분석</span><em>51</em></span><span class="pword"><b class="han">方法</b><span class="nk">방법</span><em>44</em></span><span class="pword"><b class="han">剝離</b><span class="nk">박리</span><em>43</em></span><span class="pword"><b class="han">技法</b><span class="nk">기법</span><em>42</em></span><span class="pword"><b class="han">結果</b><span class="nk">결과</span><em>40</em></span><span class="pword"><b class="han">分類</b><span class="nk">분류</span><em>39</em></span><span class="pword"><b class="han">利用</b><span class="nk">이용</span><em>37</em></span><span class="pword"><b class="han">補強</b><span class="nk">보강</span><em>36</em></span></div></div>
+  </div>
+
+  <div class="quote-rule"><b>觀察：</b>南韓 4 篇論文嘅漢字語語節比例介乎 <b>66.1%–72.0%</b>，北韓 5 期學報介乎 <b>54.6%–61.8%</b>；每一份南韓樣本都高過任何一份北韓樣本，整體差距約 <b>10.8 個百分點</b>（詞幹音節比例差 7.5 個百分點）。就算北韓官方文本完全唔寫漢字，佢嘅理工術語仍然有超過一半係漢字語——例如 <span class="han">物理學</span> <span class="nk">물리학</span>、<span class="han">反應溫度</span> <span class="nk">반응온도</span>、<span class="han">情報科學</span> <span class="nk">정보과학</span>、<span class="han">生命科學</span> <span class="nk">생명과학</span>、<span class="han">物質量比</span> <span class="nk">물질량비</span>；南韓論文就有更多漢字語複合詞，例如 <span class="han">機械學習</span> <span class="nk">기계학습</span>、<span class="han">電氣化學</span> <span class="nk">전기화학</span>、<span class="han">層間變位比</span> <span class="nk">층간변위비</span>、<span class="han">熱傳導度</span> <span class="nk">열전도도</span>。</div>
+  <div class="quote-rule teal"><b>點解北韓低啲？</b>可能同北韓「文化語」規範傾向用固有語、減少漢字式複合詞有關（北韓文本入面常見固有語 <span class="nk">그림・기둥・한가지・거둠률</span> 同外來語 <span class="nk">카드미움・그래핀・알고리즘・데이터・시스템</span>），亦可能受體裁影響：北韓樣本係整期學報（包括目錄、圖表說明、公式前後文字、參考文獻），南韓樣本係單篇論文。另外本方法係「詞典查得到先算漢字語」，北韓專有術語可能漏判，所以差距只宜視為方向性參考。</div>
+  <p class="muted">新增加工檔案：<code>data/papers_analysis.json</code>（逐份樣本統計）、<code>data/ko_sino_lexicon_full.json</code>（258,972 條「한자어」詞典）、<code>analyze_papers.js</code>（分析器）、<code>build_lexicon2.js</code>（詞典建構）、<code>data/dprk/raw/</code> 同 <code>data/rok/raw/</code>（PDF 同抽取文字）。</p>
+</section>
+
+<section class="sec" id="s8">
+  <div class="sec-kicker">PART VIII · METHOD & SOURCES</div>
+  <h2><span class="num">捌</span>方法、限制與資料來源<a class="backtop" href="#s8">↑</a></h2>
+  <h3>本彙編嘅轉寫流程</h3>
+  <ol>
+    <li><b>分詞：</b>先按諺文詞塊同語法切分，分辨邊啲係漢字語（可還原漢字），邊啲係固有語、助詞、詞尾、外來語（保留諺文）。</li>
+    <li><b>查音：</b>按每個諺文音節對應嘅漢字音、中古入聲收音規律（-p／-k／-l）同北韓頭音保留規則（려행→旅行、락원→樂園、래일→來日、로동→勞動）還原候選漢字。</li>
+    <li><b>按語境揀字：</b>用詞語搭配同上下文排除同音字（例如 사과 係 沙果 定 謝過？수도 係 首都、水道 定 水稻？）。</li>
+    <li><b>標註：</b>專名（金日成 金正日、조선 朝鮮）、術語（最高人民會議、主體思想）、外來語（인테리、로씨야）逐個確認；冇漢字對應嘅就保留諺文。</li>
+    <li><b>校驗：</b>將混寫版本入面所有剩低嘅諺文音節抽出嚟，同原文諺文音節序列逐個核對，確保冇漏字、冇多字；再人手核對漢字。</li>
+  </ol>
+  <h3>限制同注意事項</h3>
+  <ul>
+    <li>漢字轉寫係<b>本彙編嘅編輯重構</b>，唔係北韓官方版本；北韓官方出版物自 1949 年起采用諺文專用，今日並冇官方漢諺混寫憲法。</li>
+    <li>同音字選擇有時可以有其他合理寫法（尤其專名、外來語音譯、學術術語）；我哋已按常見漢字詞同上下文選取，並喺註釋標明有疑問嘅地方。</li>
+    <li>1948 年《선전원수책》引文來自維基文庫掃描 PDF 嘅 OCR 校對文字，可能有 OCR 誤字、舊拼寫同空格唔統一；我哋保留原文拼寫（例如 <span class="nk">마추어</span>、<span class="nk">로동자들의기능</span>），只略為整理空格方便閱讀。</li>
+    <li>北韓詞彙同南韓差異唔止頭音法則；本表集中收錄有漢字對應而又常見嘅詞，冇收錄所有方言詞、政治口號或者新造詞。</li>
+    <li>統計數字以 8 段憲法選段為樣本，唔代表全篇憲法或全部北韓出版物；「漢字語」嘅界定亦會因詞源分析而略有出入。</li>
+    <li><b>技術論文實測（第柒節）：</b>先用詞典對照法——移除頁眉頁腳同純語法詞後，將語節去除助詞／語尾再查「한자어」詞典（容許複合詞切分同北韓→南韓正字對應）；只有詞典查得到先計入漢字語，查唔到嘅固有語、外來語同部分專有複合詞會落入非漢字語，所以比例屬保守估算。北韓 5 期學報同南韓 4 篇論文嘅數量、體裁、領域同篇幅都唔完全對等（北韓每期 5 萬–6.5 萬諺文音節，南韓每篇 4,500–13,400 音節），數字只作方向性比較。</li>
+  </ul>
+  <h3>資料來源</h3>
+  <ol class="srcs">
+    <li>韓文維基文庫：<a href="https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EB%AF%BC%EC%A3%BC%EC%A3%BC%EC%9D%98%EC%9D%B8%EB%AF%BC%EA%B3%B5%ED%99%94%EA%B5%AD_%EC%82%AC%ED%9A%8C%EC%A3%BC%EC%9D%98%ED%97%8C%EB%B2%95" target="_blank" rel="noopener">조선민주주의인민공화국 사회주의헌법</a>（2026 年修訂版；本彙編引用序言及第 1、2、4、9、24、39 條選段）。</li>
+    <li>韓文維基文庫：<a href="https://ko.wikisource.org/wiki/%EC%84%A0%EC%A0%84%EC%9B%90%EC%88%98%EC%B1%85%2F1948%EB%85%84_%EC%A0%9C5%ED%98%B8" target="_blank" rel="noopener">선전원수책/1948년 제5호</a>、<a href="https://ko.wikisource.org/wiki/%EC%84%A0%EC%A0%84%EC%9B%90%EC%88%98%EC%B1%85%2F1948%EB%85%84_%EC%A0%9C6%ED%98%B8" target="_blank" rel="noopener">선전원수책/1948년 제6호</a>（1948 年北朝鮮刊物；版權頁、正文及日期引文）。</li>
+    <li>韓文維基文庫：<a href="https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EB%A7%90_%EA%B7%9C%EB%B2%94%EC%A7%91_(2010%EB%85%84)" target="_blank" rel="noopener">조선말 규범집 (2010년)</a>（北韓語文規範，用於核對拼寫原則）。</li>
+    <li>中文維基百科：<a href="https://zh.wikipedia.org/wiki/%E6%BC%A2%E8%AB%BA%E6%B7%B7%E5%AF%AB" target="_blank" rel="noopener">〈漢諺混寫〉</a>、<a href="https://zh.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E6%BC%A2%E5%AD%97" target="_blank" rel="noopener">〈朝鮮漢字〉</a>（CC BY-SA 4.0）。</li>
+    <li>韓文維基百科：<a href="https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B8%80%EC%A0%84%EC%9A%A9%EA%B3%BC_%EA%B5%AD%ED%95%9C%EB%AC%B8%ED%98%BC%EC%9A%A9" target="_blank" rel="noopener">〈한글전용과 국한문혼용〉</a>（CC BY-SA 4.0）。</li>
+    <li><b>北韓技術文本（2026-12-19 新增）：</b>《김일성종합대학학보》（Kim Il Sung University Journal）第 65 卷第 4 號（주체108／2019）物理、化學、資訊科學、生命科學、數學 5 期 PDF，取自 Internet Archive：<a href="https://archive.org/details/KISU_journal" target="_blank" rel="noopener">KISU_journal</a>。</li>
+    <li><b>南韓技術文本（2026-12-19 新增）：</b>KoreaScience 4 篇論文：<a href="https://koreascience.kr/article/JAKO202408039603343.page" target="_blank" rel="noopener">JAKO202408039603343</a>（結構工程，2024）、<a href="https://koreascience.kr/article/JAKO202405256700571.page" target="_blank" rel="noopener">JAKO202405256700571</a>（材料／電化學，2024）、<a href="https://koreascience.kr/article/JAKO201107049670304.page" target="_blank" rel="noopener">JAKO201107049670304</a>（機械／熱工，2011）、<a href="https://koreascience.kr/article/JAKO201609562998505.page" target="_blank" rel="noopener">JAKO201609562998505</a>（電腦科學／機器學習，2016）。</li>
+    <li><b>詞典與工具：</b><a href="https://github.com/spellcheck-ko/korean-dict-nikl-stdict" target="_blank" rel="noopener">spellcheck-ko/korean-dict-nikl-stdict</a>（국립국어원 표준국어대사전 XML，用於建立「한자어」詞典）、<a href="https://kaikki.org/dictionary/Korean/" target="_blank" rel="noopener">Kaikki Korean dictionary</a>（補充詞典）、<a href="https://github.com/unjs/unpdf" target="_blank" rel="noopener">unpdf</a>（PDF 文字抽取）。</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <b>《漢諺混寫彙編》</b>由 DSH 喺 2026-12-19 為呢次新任務起草；分析文字、漢字轉寫、1948 年原文整理同詞彙表均為新作。<br>
+  原始文本版權屬原刊方／原作者；《朝鮮民主主義人民共和國社會主義憲法》同《선전원수책》引文取自韓文維基文庫，《漢諺混寫》《朝鮮漢字》《한글전용과 국한문혼용》資料取自中文／韓文維基百科（CC BY-SA 4.0），只作語言學同文字史研究及教學用途。<br>
+  2026-12-19 更新：新增第柒節「技術論文實測」（5 期北韓《김일성종합대학학보》＋4 篇南韓 KoreaScience 論文），並同步更新統計、限制同來源。<br>
+  本倉庫檔案：<code>docs/report.html</code>、<code>scripts/build_report.js</code>、<code>scripts/papers_section.js</code>、<code>scripts/analyze_papers.js</code>、<code>data/papers_analysis.json</code>。大型 PDF、原始抽取文字同完整詞典唔入倉，重建方法見 README。
+</footer>
+
+<script>
+(function(){
+  /* 憲法原文／混寫切換 */
+  var bm = document.getElementById('btnMixed'), bo = document.getElementById('btnOrig');
+  function setMode(orig){
+    document.body.classList.toggle('show-orig', !!orig);
+    bm.classList.toggle('on', !orig); bo.classList.toggle('on', !!orig);
+  }
+  bm.addEventListener('click', function(){ setMode(false); });
+  bo.addEventListener('click', function(){ setMode(true); });
+
+  /* 詞彙篩選 + 搜尋 */
+  var vfs = document.querySelectorAll('.vf');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#vbody tr'));
+  var search = document.getElementById('vsearch');
+  var count = document.getElementById('vcount');
+  var cur = 'all';
+  function renderVocab(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      var okCat = (cur === 'all' || r.getAttribute('data-cat') === cur);
+      var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+      var ok = okCat && okQ;
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }
+    count.textContent = '顯示 ' + shown + ' / ' + rows.length + ' 條';
+  }
+  for (var i = 0; i < vfs.length; i++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        cur = btn.getAttribute('data-f');
+        for (var j = 0; j < vfs.length; j++) vfs[j].classList.remove('on');
+        btn.classList.add('on');
+        renderVocab();
+      });
+    })(vfs[i]);
+  }
+  search.addEventListener('input', renderVocab);
+  renderVocab();
+})();
+</script>
+</body>
+</html>
